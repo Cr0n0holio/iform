@@ -99,3 +99,25 @@ for i in ("x_birddog", "x_wallsit"):
 with open(P, "w", encoding="utf-8") as f:
     f.write(head + "\n" + ",\n".join(json.dumps(e, ensure_ascii=False) for e in arr) + "\n];\n")
 print(len(arr), "övningar")
+
+# Tydligare svenska namn (Micke 2026-12-05: "jag vet inte vad ett sidolyft är")
+RENAME = {
+ "x_sideraise": "Benlyft i sidoläge",
+ "x_clam": "Knälyft i sidoläge (musslan)",
+ "x_curtsy": "Korsat utfall bakåt (curtsy)",
+ "x_wallangel": "Armglid mot vägg (väggänglar)",
+ "Barbell_Hip_Thrust": "Höftlyft mot soffa (hip thrust)",
+ "Glute_Kickback": "Benspark bakåt på alla fyra",
+ "Dead_Bug": "Arm och ben i ryggläge (död insekt)",
+ "x_birddog": "Arm och ben på alla fyra (fågelhunden)",
+ "Plie_Dumbbell_Squat": "Bred knäböj med hantel (sumo)",
+ "Ankle_On_The_Knee": "Sätesstretch, fot på knä",
+ "Cat_Stretch": "Ryggrörlighet på alla fyra (katt och ko)",
+ "Reverse_Flyes": "Armlyft framåtböjd (omvända flyes)",
+ "Stomach_Vacuum": "Magindragning stående",
+}
+for i, n in RENAME.items():
+    if i in by: by[i]["sv"] = n
+with open(P, "w", encoding="utf-8") as f:
+    f.write(head + "\n" + ",\n".join(json.dumps(e, ensure_ascii=False) for e in arr) + "\n];\n")
+print("namn uppdaterade:", len(RENAME))
