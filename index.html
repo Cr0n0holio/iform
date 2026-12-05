@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="iForm">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<meta name="theme-color" content="#0f766e">
+<title>iForm</title>
+<style>
+:root{--bg:#f6f7f8;--card:#fff;--ink:#1c2024;--muted:#68707a;--accent:#0f766e;--accent2:#14b8a6;--line:#e3e6ea;--body:#b9c3cc;--skin:#e7ebee;--hi:#f59e0b}
+@media (prefers-color-scheme:dark){:root{--bg:#121416;--card:#1c1f22;--ink:#eceff1;--muted:#9aa3ab;--line:#2c3035;--body:#4a535c;--skin:#2a2f34}}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:84px}
+header{position:sticky;top:0;z-index:5;background:var(--accent);color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;display:flex;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:20px}
+.lang{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:16px;padding:6px 12px;font-weight:600}
+main{max-width:560px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.seg{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.seg button,.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:8px 14px;font-size:14px}
+.seg button.on,.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.bodywrap{display:flex;justify-content:center}
+svg.body{width:100%;max-width:260px;height:auto}
+svg.body .sil{fill:var(--skin)}
+svg.body .m{fill:var(--body);stroke:var(--skin);stroke-width:1.2;stroke-linejoin:round;cursor:pointer;transition:fill .15s}
+svg.body .d{fill:none;stroke:var(--skin);stroke-width:1;stroke-linecap:round;pointer-events:none;opacity:.9}
+svg.body .m:hover{fill:var(--accent2)}
+svg.body .m.sel{fill:var(--hi)}
+.hint{color:var(--muted);font-size:14px;text-align:center;margin:6px 0 0}
+input[type=search]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
+.ex{display:flex;gap:12px;align-items:center;cursor:pointer}
+.thumb{width:72px;height:56px;object-fit:cover;border-radius:10px;background:linear-gradient(135deg,var(--accent2),var(--accent));display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px;flex:none}
+.ex h3{margin:0 0 4px;font-size:16px}
+.tags{display:flex;gap:4px;flex-wrap:wrap}
+.tag{font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:2px 8px;color:var(--muted)}
+.tag.t{color:var(--accent);border-color:var(--accent)}
+.big{width:100%;height:200px;border-radius:14px;background:linear-gradient(135deg,var(--accent2),var(--accent));display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:56px;margin-bottom:12px}
+.big small{font-size:13px;opacity:.9;margin-top:8px}
+ol{padding-left:20px;line-height:1.5}
+.frames{position:relative;border-radius:14px;overflow:hidden;background:var(--line);aspect-ratio:3/2}
+.frames img{width:100%;height:100%;object-fit:cover;display:block}
+.frames img+img{position:absolute;inset:0;animation:alt 2.6s infinite}
+@keyframes alt{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.frames img+img{animation:none;opacity:0}}
+textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.4 inherit;font-family:inherit;resize:vertical;margin:8px 0}
+textarea:focus,input:focus-visible,button:focus-visible{outline:2px solid var(--accent2);outline-offset:1px}
+.logcard{margin-top:12px}.logcard .btn{margin-top:4px}.last{margin:8px 0 0;font-size:15px}
+.entry{padding:10px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}
+.erow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.ename{font-weight:600}.row{display:flex;gap:6px;flex-wrap:wrap}
+.note{margin-top:4px;white-space:pre-wrap;font-size:15px}.chip.danger{color:#b42318;border-color:#f1b5ae}
+.tip{display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:15px;background:#e6f6f3;border-color:#b6e3db}
+@media (prefers-color-scheme:dark){.tip{background:#12302c;border-color:#1f5149}}
+.credit{font-size:12px;color:var(--muted);text-align:center;margin-top:14px}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-size:16px;font-weight:600;margin-top:8px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.back{background:none;border:0;color:var(--accent);font-size:16px;padding:0 0 10px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;padding:10px 0;color:var(--muted);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:22px}
+nav button.on{color:var(--accent);font-weight:600}
+.eq{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.eq:last-child{border:0}
+.eq input{width:22px;height:22px;accent-color:var(--accent)}
+.muted{color:var(--muted)}
+h2{font-size:18px;margin:4px 0 12px}
+.empty{text-align:center;color:var(--muted);padding:30px 0}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header><h1>iForm</h1><button class="lang" id="lang">EN</button></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div class="toast" id="toast"></div>
+<script src="data/ovningar.js"></script>
+<script>
+// ---------- Innehåll ----------
+const T = {
+ sv:{body:"Kropp",search:"Sök",equip:"Utrustning",hist:"Historik",front:"Framsida",back:"Baksida",
+  tap:"Tryck på en muskel för att se övningar",all:"Alla",type:{strength:"Styrka",mobility:"Rörlighet",balance:"Balans",cardio:"Kondition"},
+  searchPh:"Sök övning eller muskel …",noEx:"Inga övningar passar din utrustning här än.",
+  equipIntro:"Bocka i det du har hemma. Övningar med den utrustningen kommer med i förslagen.",
+  steps:"Så gör du",frames:"Bilden växlar mellan start- och slutläge.",noImg:"Bild saknas för den här övningen",credit:"Bilder: Free Exercise DB (fri att använda)",lvl:{beginner:"Nybörjare",intermediate:"Medel",expert:"Avancerad"},log:"Logga som gjord idag",fav:"Spara som favorit",unfav:"Ta bort favorit",
+  installTip:"Gör iForm till en app: tryck på Dela-knappen och välj Lägg till på hemskärmen.",ok:"OK",logged:"Loggat!",notePh:"Skriv vad du gjorde, t.ex. 3 set × 12 med 8 kg",saveLog:"Spara i loggen",logTitle:"Logga passet",last:"Senast",useLast:"Använd samma som förra",edit:"Ändra",save:"Spara",cancel:"Avbryt",del:"Ta bort",deleted:"Borttaget",saved:"Sparat",noNote:"Ingen anteckning",favd:"Sparad som favorit",histEmpty:"Inget loggat än. Logga en övning så syns den här.",
+  favs:"Favoriter",recent:"Senaste pass",again:"Kör igen",backBtn:"‹ Tillbaka",exFor:"Övningar för",equipment:"Utrustning",bodyweight:"Kroppsvikt"},
+ en:{body:"Body",search:"Search",equip:"Equipment",hist:"History",front:"Front",back:"Back",
+  tap:"Tap a muscle to see exercises",all:"All",type:{strength:"Strength",mobility:"Mobility",balance:"Balance",cardio:"Cardio"},
+  searchPh:"Search exercise or muscle …",noEx:"No exercises match your equipment here yet.",
+  equipIntro:"Tick what you have at home. Exercises using it will be included in suggestions.",
+  steps:"How to do it",frames:"The image switches between start and end position.",noImg:"No image for this exercise yet",credit:"Images: Free Exercise DB (public domain)",lvl:{beginner:"Beginner",intermediate:"Intermediate",expert:"Advanced"},log:"Log as done today",fav:"Save as favourite",unfav:"Remove favourite",
+  installTip:"Make iForm an app: tap the Share button and choose Add to Home Screen.",ok:"OK",logged:"Logged!",notePh:"Write what you did, e.g. 3 sets × 12 with 8 kg",saveLog:"Save to log",logTitle:"Log your workout",last:"Last time",useLast:"Same as last time",edit:"Edit",save:"Save",cancel:"Cancel",del:"Delete",deleted:"Deleted",saved:"Saved",noNote:"No note",favd:"Saved as favourite",histEmpty:"Nothing logged yet. Log an exercise and it shows up here.",
+  favs:"Favourites",recent:"Recent workouts",again:"Do again",backBtn:"‹ Back",exFor:"Exercises for",equipment:"Equipment",bodyweight:"Bodyweight"}
+};
+const MUSCLES = {
+ neck:{sv:"Nacke",en:"Neck"}, shoulders:{sv:"Axlar",en:"Shoulders"}, chest:{sv:"Bröst",en:"Chest"},
+ biceps:{sv:"Biceps",en:"Biceps"}, triceps:{sv:"Triceps",en:"Triceps"}, forearms:{sv:"Underarmar",en:"Forearms"},
+ abs:{sv:"Mage",en:"Abs"}, obliques:{sv:"Sneda magmuskler",en:"Obliques"}, hips:{sv:"Höfter",en:"Hips"},
+ quads:{sv:"Framsida lår",en:"Quads"}, adductors:{sv:"Insida lår",en:"Inner thighs"}, calves:{sv:"Vader",en:"Calves"},
+ traps:{sv:"Trapets",en:"Traps"}, upperback:{sv:"Övre rygg",en:"Upper back"}, lowerback:{sv:"Nedre rygg",en:"Lower back"},
+ glutes:{sv:"Säte",en:"Glutes"}, hamstrings:{sv:"Baksida lår",en:"Hamstrings"}
+};
+const EQUIP = {
+ dumbbells:{sv:"Hantlar",en:"Dumbbells",i:"🏋️"}, kettlebell:{sv:"Kettlebell",en:"Kettlebell",i:"🔔"},
+ band:{sv:"Gummiband (långt)",en:"Resistance band",i:"➰"}, miniband:{sv:"Miniband",en:"Mini band",i:"⭕"},
+ pullup:{sv:"Pull-up-stång",en:"Pull-up bar",i:"🚪"}, bench:{sv:"Träningsbänk",en:"Bench",i:"🛋️"},
+ rope:{sv:"Hopprep",en:"Jump rope",i:"🪢"},
+ roller:{sv:"Foam roller",en:"Foam roller",i:"🧻"}, chair:{sv:"Stol/pall",en:"Chair/step",i:"🪑"},
+ ball:{sv:"Pilatesboll",en:"Exercise ball",i:"⚪"}
+};
+const EX=(window.EXERCISES||[]);
+const ICON={strength:"💪",mobility:"🧘",balance:"🦩",cardio:"❤️"};
+const TORD={strength:0,mobility:1,balance:2,cardio:3};
+
+// ---------- Lagring (lokalt på enheten) ----------
+// Loggposten har plats för vikt/reps/set/tid redan nu, men de fylls inte i än.
+const store={
+ get:(k,d)=>{try{return JSON.parse(localStorage.getItem("iform."+k))??d}catch{return d}},
+ set:(k,v)=>localStorage.setItem("iform."+k,JSON.stringify(v))
+};
+let S={lang:store.get("lang","sv"),equip:store.get("equip",["dumbbells"]),favs:store.get("favs",[]),log:store.get("log",[]),
+ edit:null,tab:"body",side:"front",muscle:null,type:"all",q:"",ex:null};
+
+const t=k=>T[S.lang][k];
+const nm=o=>o[S.lang];
+const has=e=>e.eq.every(r=>r.split("|").some(a=>S.equip.includes(a)));
+const eqTags=e=>e.eq.length?e.eq.map(r=>`<span class="tag">${r.split("|").map(a=>EQUIP[a].i+" "+nm(EQUIP[a])).join(" / ")}</span>`).join(""):`<span class="tag">${t("bodyweight")}</span>`;
+const thumb=e=>e.img&&e.img[0]?`<img class="thumb" src="${e.img[0]}" alt="" loading="lazy">`:`<div class="thumb">${ICON[e.type]}</div>`;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const fmtDay=d=>{const [y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd).toLocaleDateString(S.lang==="sv"?"sv-SE":"en-GB",{weekday:"long",day:"numeric",month:"long"})};
+const fmtTime=ms=>ms?new Date(ms).toLocaleTimeString(S.lang==="sv"?"sv-SE":"en-GB",{hour:"2-digit",minute:"2-digit"}):"";
+const lastLog=id=>{for(let i=S.log.length-1;i>=0;i--) if(S.log[i].exerciseId===id) return S.log[i]; return null};
+function toast(m){const el=$("toast");el.textContent=m;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1400)}
+
+// ---------- Kroppskarta ----------
+// Vänster halva ritas, höger halva speglas runt x=100.
+const SIL="M100,8 C88,8 79,17 79,31 C79,40 81,47 85,51 C88,54 90,56 91,58 L91,65 C86,69 78,71 68,73 C58,74 49,80 47,92 C45,102 45,110 45,118 C44,132 42,142 41,152 C37,164 35,176 35,190 L34,206 C30,212 29,224 31,234 C33,240 39,242 42,236 C44,228 45,218 44,208 L46,206 C50,192 53,176 55,160 C56,154 57,150 57,146 C59,134 60,122 61,112 L63,106 C65,118 66,132 67,146 C68,160 67,172 66,180 C64,190 62,200 62,212 C61,236 62,260 67,284 C68,292 66,300 65,310 C64,330 70,350 73,366 C72,374 70,380 72,384 L90,386 C92,382 90,374 89,368 C92,348 94,324 92,304 C91,296 91,290 93,284 C96,262 98,236 99,212 L100,208 Z";
+const DELT="M70,74 C59,73 49,80 47,93 C46,102 47,110 50,118 C56,110 61,102 64,93 C66,86 70,80 70,74 Z";
+const FORE="M42,154 C47,151 55,152 55,160 C53,176 49,192 46,204 L36,204 C35,186 36,170 39,160 Z";
+const BODY={
+ front:{
+  m:[["neck","M91,57 C94,60 97,61 99,61 L99,70 C95,70 92,68 91,65 Z"],
+     ["traps","M91,65 C86,69 78,71 70,73 C78,74 86,73 92,70 Z"],
+     ["shoulders",DELT],
+     ["chest","M98,77 L74,76 C69,82 66,90 65,98 C67,108 75,116 86,117 C92,117 96,116 98,114 Z"],
+     ["biceps","M51,114 C56,110 60,114 60,122 C60,134 57,144 53,149 C48,145 46,134 47,124 C47,119 48,116 51,114 Z"],
+     ["forearms",FORE],
+     ["obliques","M84,121 C77,120 70,124 68,136 C67,152 68,170 70,182 L86,190 C83,166 82,142 84,121 Z"],
+     ["abs","M99,119 L86,119 C84,140 84,166 87,190 L99,198 Z"],
+     ["hips","M69,190 L84,196 L94,207 C88,210 79,209 71,207 C68,202 68,196 69,190 Z"],
+     ["quads","M70,210 C78,211 84,213 88,217 C93,236 94,262 89,282 C84,290 74,290 70,283 C64,264 63,234 70,210 Z"],
+     ["adductors","M88,212 C93,211 97,209 99,211 C98,228 96,246 92,262 C91,244 90,228 88,212 Z"],
+     ["calves","M68,300 C65,318 67,338 73,356 L86,356 C90,340 91,318 89,302 C84,296 73,296 68,300 Z"]],
+  d:"M86,135 L99,135 M85,151 L99,151 M85,167 L99,167 M79,215 C81,240 81,262 80,284 M86,262 C84,272 80,280 76,284 M78,300 C77,320 78,340 80,354"
+ },
+ back:{
+  m:[["upperback","M72,88 C82,94 92,104 97,124 L99,148 C92,156 80,162 71,166 C68,148 65,126 64,108 C65,98 68,92 72,88 Z"],
+     ["lowerback","M99,146 L91,144 C87,156 86,172 87,190 L99,194 Z"],
+     ["traps","M99,58 C96,60 93,62 91,64 C86,69 78,71 69,74 C80,82 90,96 99,140 Z"],
+     ["shoulders",DELT],
+     ["triceps","M47,108 C52,106 58,110 59,118 C59,132 56,144 52,150 C47,145 45,130 46,118 Z"],
+     ["forearms",FORE],
+     ["glutes","M99,196 C90,189 76,189 68,197 C62,207 62,222 68,232 C78,238 92,236 99,230 Z"],
+     ["hamstrings","M67,238 C64,256 66,274 74,290 C78,286 81,280 83,272 C85,280 87,286 90,290 C95,270 97,252 97,238 C88,242 76,242 67,238 Z"],
+     ["calves","M68,298 C63,312 64,330 70,344 C74,350 80,348 82,338 C83,326 83,310 81,298 C77,294 71,294 68,298 Z"],
+     ["calves","M83,298 C89,302 93,316 91,332 C90,342 87,350 83,348 C85,332 85,312 83,298 Z"]],
+  d:"M82,244 C83,256 83,264 83,272 M83,350 L85,366"
+ }
+};
+function bodySvg(side){
+ const B=BODY[side];
+ const half=B.m.map(([id,d])=>`<path class="m${S.muscle===id?" sel":""}" data-m="${id}" d="${d}"><title>${nm(MUSCLES[id])}</title></path>`).join("");
+ const det=`<path class="d" d="${B.d}"/>`;
+ const both=s=>`<g>${s}</g><g transform="matrix(-1 0 0 1 200 0)">${s}</g>`;
+ return `<svg class="body" viewBox="20 0 160 392" role="img" aria-label="${t(side)}">${both(`<path class="sil" d="${SIL}"/>`)}${both(half+det)}</svg>`;
+}
+
+// ---------- Vyer ----------
+function exList(list){
+ if(!list.length) return `<div class="empty">${t("noEx")}</div>`;
+ return list.map(e=>`<div class="card ex" data-ex="${e.id}">${thumb(e)}<div>
+  <h3>${nm(e)}</h3><div class="tags"><span class="tag t">${t("type")[e.type]}</span>${e.m.slice(0,2).map(x=>`<span class="tag">${nm(MUSCLES[x])}</span>`).join("")}${eqTags(e)}</div></div></div>`).join("");
+}
+function typeSeg(){
+ return `<div class="seg">${["all","strength","mobility","balance","cardio"].map(k=>`<button class="${S.type===k?"on":""}" data-type="${k}">${k==="all"?t("all"):ICON[k]+" "+t("type")[k]}</button>`).join("")}</div>`;
+}
+function filtered(extra){return EX.filter(e=>has(e)&&(S.type==="all"||e.type===S.type)&&extra(e))}
+
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+const standalone=window.navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+function viewBody(){
+ let h=(isIOS&&!standalone&&location.protocol==="https:"&&!store.get("tipDone",false))?`<div class="card tip"><span>📲 ${t("installTip")}</span><button class="chip" data-tipdone>${t("ok")}</button></div>`:"";
+ h+=`<div class="seg"><button class="${S.side==="front"?"on":""}" data-side="front">${t("front")}</button><button class="${S.side==="back"?"on":""}" data-side="back">${t("back")}</button></div>
+ <div class="card"><div class="bodywrap">${bodySvg(S.side)}</div><p class="hint">${t("tap")}</p></div>`;
+ if(S.muscle){h+=`<h2>${t("exFor")} ${nm(MUSCLES[S.muscle]).toLowerCase()}</h2>${typeSeg()}${exList(filtered(e=>e.m.includes(S.muscle)).sort((a,b)=>(b.m[0]===S.muscle)-(a.m[0]===S.muscle)||TORD[a.type]-TORD[b.type]))}`}
+ return h;
+}
+function viewSearch(){
+ const q=S.q.trim().toLowerCase();
+ const list=filtered(e=>!q||[e.sv,e.en,...e.m.flatMap(x=>[MUSCLES[x].sv,MUSCLES[x].en])].some(s=>s.toLowerCase().includes(q)));
+ return `<input type="search" id="q" placeholder="${t("searchPh")}" value="${S.q.replace(/"/g,"&quot;")}"><div style="height:12px"></div>${typeSeg()}${exList(list)}`;
+}
+function viewEquip(){
+ return `<h2>${t("equipment")}</h2><p class="muted">${t("equipIntro")}</p><div class="card">
+ ${Object.entries(EQUIP).map(([k,v])=>`<label class="eq"><span>${v.i} ${nm(v)}</span><input type="checkbox" data-eq="${k}" ${S.equip.includes(k)?"checked":""}></label>`).join("")}</div>`;
+}
+function viewHist(){
+ let h="";
+ const favs=EX.filter(e=>S.favs.includes(e.id));
+ if(favs.length) h+=`<h2>⭐ ${t("favs")}</h2>${exList(favs)}`;
+ h+=`<h2>${t("recent")}</h2>`;
+ if(!S.log.length) return h+`<div class="empty">${t("histEmpty")}</div>`;
+ const byDay={};S.log.slice().reverse().forEach(l=>{(byDay[l.date]=byDay[l.date]||[]).push(l)});
+ for(const [d,ls] of Object.entries(byDay)){
+  h+=`<div class="card"><b>${fmtDay(d)}</b>
+  ${ls.map(l=>{const e=EX.find(x=>x.id===l.exerciseId);if(!e)return "";
+   if(S.edit===l.id) return `<div class="entry"><div class="ename">${ICON[e.type]} ${esc(nm(e))}</div>
+    <textarea id="editnote" rows="3" placeholder="${t("notePh")}">${esc(l.note)}</textarea>
+    <div class="row"><button class="chip on" data-savenote="${l.id}">${t("save")}</button><button class="chip" data-canceledit>${t("cancel")}</button><button class="chip danger" data-dellog="${l.id}">${t("del")}</button></div></div>`;
+   return `<div class="entry"><div class="erow"><span class="ename">${ICON[e.type]} ${esc(nm(e))} <small class="muted">${fmtTime(l.at)}</small></span>
+    <span class="row"><button class="chip" data-editlog="${l.id}">${t("edit")}</button><button class="chip" data-again="${e.id}">${t("again")}</button></span></div>
+    <div class="note${l.note?"":" muted"}">${l.note?esc(l.note):t("noNote")}</div></div>`}).join("")}</div>`;
+ }
+ return h;
+}
+function viewEx(){
+ const e=EX.find(x=>x.id===S.ex);const fav=S.favs.includes(e.id);
+ return `<button class="back" data-backbtn>${t("backBtn")}</button>
+ ${e.img&&e.img.length?`<div class="frames">${e.img.map(u=>`<img src="${u}" alt="${nm(e)}">`).join("")}</div><p class="hint">${t("frames")}</p>`:`<div class="big">${ICON[e.type]}<small>${t("noImg")}</small></div>`}
+ <h2>${nm(e)}</h2><div class="tags"><span class="tag t">${t("type")[e.type]}</span><span class="tag">${t("lvl")[e.lvl]||""}</span>${e.m.map(x=>`<span class="tag">${nm(MUSCLES[x])}</span>`).join("")}${eqTags(e)}</div>
+ <div class="card" style="margin-top:12px"><b>${t("steps")}</b><ol>${e.st[S.lang].map(s=>`<li>${s}</li>`).join("")}</ol></div>
+ ${(()=>{const L=lastLog(e.id);return `<div class="card logcard"><b>${t("logTitle")}</b>
+  ${L?`<p class="last"><span class="muted">${t("last")} ${fmtDay(L.date)}:</span> ${L.note?esc(L.note):`<span class="muted">${t("noNote")}</span>`}</p>`:""}
+  <textarea id="note" rows="3" placeholder="${t("notePh")}"></textarea>
+  ${L&&L.note?`<button class="chip" data-uselast="${e.id}">↺ ${t("useLast")}</button>`:""}
+  <button class="btn" data-log="${e.id}">✓ ${t("saveLog")}</button></div>`})()}
+ <button class="btn ghost" data-fav="${e.id}">${fav?"★ "+t("unfav"):"☆ "+t("fav")}</button>
+ ${e.img&&e.img.length?`<p class="credit">${t("credit")}</p>`:""}`;
+}
+
+function render(){
+ document.documentElement.lang=S.lang;$("lang").textContent=S.lang==="sv"?"EN":"SV";
+ const v=S.ex?viewEx():{body:viewBody,search:viewSearch,equip:viewEquip,hist:viewHist}[S.tab]();
+ $("app").innerHTML=v;
+ $("nav").innerHTML=[["body","🧍"],["search","🔍"],["equip","🏋️"],["hist","📅"]].map(([k,i])=>`<button class="${S.tab===k&&!S.ex?"on":""}" data-tab="${k}"><span>${i}</span>${t(k)}</button>`).join("");
+ const q=$("q");if(q){q.oninput=()=>{S.q=q.value;const pos=q.selectionStart;render();const n=$("q");n.focus();n.setSelectionRange(pos,pos)}}
+}
+
+document.addEventListener("click",ev=>{
+ const d=ev.target.closest("[data-m],[data-side],[data-tab],[data-type],[data-ex],[data-backbtn],[data-log],[data-fav],[data-again],[data-uselast],[data-editlog],[data-savenote],[data-canceledit],[data-dellog],[data-tipdone],#lang");
+ if(!d) return; const ds=d.dataset;
+ if(d.id==="lang"){S.lang=S.lang==="sv"?"en":"sv";store.set("lang",S.lang)}
+ else if(ds.m){S.muscle=S.muscle===ds.m?null:ds.m}
+ else if(ds.side){S.side=ds.side}
+ else if(ds.tab){S.tab=ds.tab;S.ex=null}
+ else if(ds.type){S.type=ds.type}
+ else if(ds.ex){S.ex=ds.ex;window.scrollTo(0,0)}
+ else if(ds.again){S.ex=ds.again;window.scrollTo(0,0)}
+ else if("backbtn" in ds){S.ex=null}
+ else if(ds.uselast){const L=lastLog(ds.uselast);if(L)$("note").value=L.note;return}
+ else if(ds.log){const n=($("note")?.value||"").trim();S.log.push({id:Date.now().toString(36),exerciseId:ds.log,date:today(),at:Date.now(),note:n,sets:null,reps:null,weightKg:null,durationSec:null});store.set("log",S.log);toast(t("logged"))}
+ else if("tipdone" in ds){store.set("tipDone",true)}
+ else if(ds.editlog){S.edit=ds.editlog}
+ else if("canceledit" in ds){S.edit=null}
+ else if(ds.savenote){const l=S.log.find(x=>x.id===ds.savenote);if(l){l.note=($("editnote")?.value||"").trim();store.set("log",S.log);toast(t("saved"))}S.edit=null}
+ else if(ds.dellog){S.log=S.log.filter(x=>x.id!==ds.dellog);store.set("log",S.log);S.edit=null;toast(t("deleted"))}
+ else if(ds.fav){const i=S.favs.indexOf(ds.fav);i<0?(S.favs.push(ds.fav),toast(t("favd"))):S.favs.splice(i,1);store.set("favs",S.favs)}
+ render();
+});
+document.addEventListener("change",ev=>{
+ const k=ev.target.dataset.eq;if(!k)return;
+ S.equip=ev.target.checked?[...S.equip,k]:S.equip.filter(x=>x!==k);store.set("equip",S.equip);
+});
+render();
+// Offline-stöd och installerbar app (fungerar bara på https eller localhost).
+try{
+ if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")&&!/claude/.test(location.hostname)){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+  if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+ }
+}catch(e){}
+</script>
+</body>
+</html>
