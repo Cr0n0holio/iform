@@ -41,7 +41,7 @@ self.addEventListener("fetch", e => {{
   e.respondWith((async () => {{
     const c = await caches.open(VERSION);
     if (isPage) {{
-      try {{ const r = await fetch(req); if (r.ok) c.put(req, r.clone()); return r; }}
+      try {{ const r = await fetch(req.mode === "navigate" ? req.url : req, {{cache: "no-cache"}}); if (r.ok) c.put(req.mode === "navigate" ? "index.html" : req, r.clone()); return r; }}
       catch {{ return (await c.match(req, {{ignoreSearch: true}})) || (await c.match("index.html")); }}
     }}
     const hit = await c.match(req);
