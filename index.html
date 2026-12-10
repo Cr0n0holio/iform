@@ -181,10 +181,96 @@ h2{font-size:18px;margin:4px 0 12px}
 .empty{text-align:center;color:var(--muted);padding:30px 0}
 .toast{position:fixed;top:calc(env(safe-area-inset-top) + 64px);z-index:20;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
+
+/* ===== Design 2.0 ===== */
+:root{--bg:#f1f4f3;--card:#fff;--ink:#121619;--muted:#69737c;--line:#e5e9ec;--soft:#e2f3f0;--softink:#0f766e;--shadow:0 1px 2px rgba(16,24,40,.05),0 8px 22px -10px rgba(16,24,40,.16);--r:20px}
+@media (prefers-color-scheme:dark){:root{--bg:#0c0f11;--card:#171b1e;--ink:#eef1f3;--muted:#98a2ab;--line:#262c31;--soft:#123430;--softink:#5eead4;--shadow:0 1px 2px rgba(0,0,0,.5),0 10px 24px -12px rgba(0,0,0,.7)}}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.006em;padding-bottom:110px}
+.i{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
+header{background:#0f766e;padding:calc(env(safe-area-inset-top) + 10px) 18px 10px}
+.brand{display:flex;align-items:center;gap:10px}.brand svg{width:30px;height:30px;flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.18))}
+header h1{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.lang{background:rgba(255,255,255,.16);font-size:13px;letter-spacing:.04em;padding:7px 13px;border-radius:999px}
+main{padding:16px 16px 8px}
+.card{border:0;border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin-bottom:12px}
+h2{font-size:21px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;margin:6px 0 12px}
+h2 .i{color:var(--accent)}h2.sec{margin-top:28px}
+/* hero går ihop med toppen */
+.hero{position:relative;overflow:hidden;margin:-16px -16px 18px;border-radius:0 0 30px 30px;padding:4px 20px 22px;background:radial-gradient(110% 80% at 100% 0%,rgba(45,212,191,.55) 0%,rgba(45,212,191,0) 60%),linear-gradient(180deg,#0f766e 0%,#0b5f58 100%)}
+.hero::after{content:"";position:absolute;right:-70px;bottom:-90px;width:230px;height:230px;border-radius:50%;border:30px solid rgba(255,255,255,.06);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero h1{font-size:34px;font-weight:800;letter-spacing:-.03em;margin:2px 0 4px}.hdate{font-weight:600;font-size:13px;letter-spacing:.02em}
+.herobtn{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:12px 16px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.herosearch{display:flex;align-items:center;gap:8px;border-radius:15px;padding:13px 14px;font-weight:700;color:#103f3a;box-shadow:0 8px 18px -10px rgba(0,0,0,.45)}
+.herosearch .i{color:#0f766e;width:20px;height:20px}
+/* knappar och chips */
+.seg{gap:8px}
+.seg button,.chip{border:0;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;padding:9px 14px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px;min-height:38px;color:var(--ink);font-family:inherit}
+.seg button.on{background:var(--ink);color:var(--card);box-shadow:none}
+.chip.on{background:var(--accent);color:#fff;box-shadow:none}
+.chip.danger{box-shadow:inset 0 0 0 1px #f1b5ae}
+.seg button .i{width:17px;height:17px}
+.area{border:0;box-shadow:var(--shadow);font-weight:600;padding:10px 17px;font-family:inherit}
+.btn{border-radius:16px;padding:15px;font-weight:700;font-family:inherit}
+.btn.ghost{border:0;background:var(--card);box-shadow:var(--shadow);color:var(--ink)}
+.btn.ghost.danger{color:#b42318;box-shadow:var(--shadow)}
+.back{display:inline-flex;align-items:center;gap:2px;font-weight:600;font-family:inherit;padding:2px 0 12px}.back .i{width:20px;height:20px}
+input[type=search]{border:0;box-shadow:var(--shadow);border-radius:16px;padding:14px 16px}
+textarea{border:0;background:var(--bg);border-radius:14px}
+/* träningstyper */
+.types{gap:12px}
+.ttile{border:0!important;box-shadow:var(--shadow);border-radius:var(--r);padding:14px;gap:6px;font-size:16px;font-weight:700;font-family:inherit}
+.ttile span{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;margin-bottom:4px}.ttile span .i{width:25px;height:25px}
+.ttile small{font-size:13px;font-weight:500}
+.tt-strength span{background:#ddf3ef;color:#0f766e}.tt-mobility span{background:#efe8ff;color:#7c3aed}.tt-balance span{background:#fde6ef;color:#db2777}.tt-cardio span{background:#fee4e0;color:#dc2626}
+@media (prefers-color-scheme:dark){.tt-strength span{background:rgba(20,184,166,.18);color:#5eead4}.tt-mobility span{background:rgba(139,92,246,.2);color:#c4b5fd}.tt-balance span{background:rgba(236,72,153,.18);color:#f9a8d4}.tt-cardio span{background:rgba(239,68,68,.18);color:#fca5a5}}
+/* övningslistor */
+.ex{gap:14px;padding:12px}
+.thumb{width:68px;height:68px;border-radius:16px}.thumb .i{width:30px;height:30px}
+img.thumb,.frames img{filter:saturate(.82) contrast(1.03)}
+.ex h3{font-size:16px;font-weight:700;letter-spacing:-.01em;margin:0 0 4px;line-height:1.25}
+.meta{font-size:13px;color:var(--muted);line-height:1.45}
+.ty{font-weight:700}.ty-strength{color:#0f766e}.ty-mobility{color:#7c3aed}.ty-balance{color:#db2777}.ty-cardio{color:#dc2626}
+@media (prefers-color-scheme:dark){.ty-strength{color:#5eead4}.ty-mobility{color:#c4b5fd}.ty-balance{color:#f9a8d4}.ty-cardio{color:#fca5a5}}
+.addbtn{width:40px;height:40px;border:0;background:var(--soft);color:var(--softink);display:grid;place-items:center}.addbtn .i{width:20px;height:20px}
+.addbtn.in{background:var(--accent);color:#fff}
+.thumbs .thumb{width:52px;height:52px;border-radius:13px}
+/* övningsvy */
+.frames{border-radius:24px;box-shadow:var(--shadow)}
+.hint{font-size:13px}
+.extitle{font-size:27px;line-height:1.15;margin:14px 0 10px}
+.tag{border:0;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:600}
+.tag.t{background:var(--soft);color:var(--softink);box-shadow:none}
+.steps{list-style:none;counter-reset:s;padding:0;margin:12px 0 0}
+.steps li{counter-increment:s;position:relative;padding:3px 0 12px 42px;line-height:1.45}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:29px;height:29px;border-radius:50%;background:var(--soft);color:var(--softink);font-weight:800;font-size:14px;display:grid;place-items:center}
+.tmcard b,.logcard b{display:flex;align-items:center;gap:6px;font-size:17px}
+/* veckan */
+.wd i{width:32px;height:32px;border:0;background:var(--bg)}.wd.on i{background:linear-gradient(135deg,#2dd4bf,#0f766e)}.wd.today i{box-shadow:inset 0 0 0 2px var(--accent2)}
+/* historik */
+.ename{display:flex;align-items:center;gap:10px}
+.eico{display:grid;place-items:center;width:32px;height:32px;border-radius:11px;background:var(--soft);color:var(--softink);flex:none}.eico .i{width:18px;height:18px}
+.entry.inwo{border-left:0;padding-left:0}
+.wohist{border-top:0;background:var(--bg);border-radius:14px;padding:8px 8px 8px 12px}
+.wohist .i{color:var(--accent)}
+/* flytande meny */
+nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;border:0;border-radius:26px;background:rgba(255,255,255,.84);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);box-shadow:0 12px 32px -12px rgba(16,24,40,.4),0 0 0 1px rgba(16,24,40,.06);max-width:536px;margin:0 auto}
+@media (prefers-color-scheme:dark){nav{background:rgba(28,32,36,.84);box-shadow:0 12px 32px -12px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06)}}
+nav button{padding:6px 0 5px;font-size:11px;font-weight:600;gap:3px;font-family:inherit}
+nav button span{display:grid;place-items:center;width:48px;height:30px;border-radius:15px;transition:background .2s}
+nav button span .i{width:23px;height:23px}
+nav button.on{color:var(--softink)}nav button.on span{background:var(--soft)}
+.badge{top:-3px;right:-4px}
+#dock{bottom:calc(88px + env(safe-area-inset-bottom))}
+.selbar{border-radius:20px}
+.wobanner{border:0;box-shadow:var(--shadow),inset 0 0 0 2px var(--accent)}.wobanner .i{color:var(--accent)}
+.toast{border-radius:999px;font-weight:600;box-shadow:var(--shadow)}
+.eq{padding:12px 0}
+.pcard{margin-top:4px}
 </style>
 </head>
 <body>
-<header><h1>iForm</h1><button class="lang" id="lang">EN</button></header>
+<header><span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><rect width="32" height="32" rx="10" fill="url(#lg)"/><g transform="rotate(-30 16 16)" fill="#fff"><rect x="6.5" y="10.5" width="3.2" height="11" rx="1.6"/><rect x="10.2" y="12.5" width="2.6" height="7" rx="1.3"/><rect x="22.3" y="10.5" width="3.2" height="11" rx="1.6"/><rect x="19.2" y="12.5" width="2.6" height="7" rx="1.3"/><rect x="12" y="15" width="8" height="2" rx="1"/></g></svg><h1>iForm</h1></span><button class="lang" id="lang">EN</button></header>
 <main id="app"></main>
 <nav id="nav"></nav>
 <div id="dock"></div>
@@ -225,7 +311,27 @@ const EQUIP = {
  ball:{sv:"Pilatesboll",en:"Exercise ball",i:"⚪"}
 };
 const EX=(window.EXERCISES||[]);
-const ICON={strength:"💪",mobility:"🧘",balance:"🦩",cardio:"❤️"};
+const IC={
+ home:'<path d="M3.5 10.5 12 3.5l8.5 7V19a1.5 1.5 0 0 1-1.5 1.5h-4v-6h-6v6H5A1.5 1.5 0 0 1 3.5 19z"/>',
+ body:'<circle cx="12" cy="4.3" r="2"/><path d="M5 8.6c2.5.8 4.8 1.2 7 1.2s4.5-.4 7-1.2M12 9.8v5M12 14.8 9.2 21M12 14.8l2.8 6.2"/>',
+ search:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+ pass:'<rect x="5" y="4.5" width="14" height="16.5" rx="2.5"/><path d="M9 4.5v-.7c0-.7.6-1.3 1.3-1.3h3.4c.7 0 1.3.6 1.3 1.3v.7M8.5 10.6l1.2 1.2 2.3-2.4M14.2 11.1h1.8M8.5 15.8l1.2 1.2 2.3-2.4M14.2 16.3h1.8"/>',
+ hist:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17.2h2"/>',
+ strength:'<path d="M6.5 7.5v9M17.5 7.5v9M3.5 10v4M20.5 10v4M6.5 12h11"/>',
+ mobility:'<circle cx="12" cy="4.8" r="2"/><path d="M12 8v5.5M6 11l6 2.5 6-2.5M4 19.5c2.5-2.2 5-3 8-3s5.5.8 8 3"/>',
+ balance:'<circle cx="12" cy="4" r="1.9"/><path d="M12 6.6v7.4M12 14v7M12 14l5.6 1.6M5.5 9.6 12 8.6l6.5 1"/>',
+ cardio:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/><path d="M7 12.6h2.4l1.5-2.4 2 4 1.5-1.6H17"/>',
+ timer:'<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.8M9.5 2.5h5M18.4 6.6l1.3-1.3"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+ star:'<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',
+ rest:'<path d="M9 6.5v11M15 6.5v11"/>',
+ again:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4h4"/>',
+ spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>'
+};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+const ICON={strength:ic("strength"),mobility:ic("mobility"),balance:ic("balance"),cardio:ic("cardio")};
 const TORD={strength:0,mobility:1,balance:2,cardio:3};
 
 // ---------- Lagring (lokalt på enheten) ----------
@@ -404,7 +510,7 @@ function tplCard(name,ids,startAttr,extra){
 }
 function viewPass(){
  if(!S.wo){
-  let h=`<h2>📋 ${t("pass")}</h2><p class="muted">${t("woIntro")}</p><button class="btn" data-wonew>＋ ${t("woStartEmpty")}</button>`;
+  let h=`<h2>${ic("pass")} ${t("pass")}</h2><p class="muted">${t("woIntro")}</p><button class="btn" data-wonew>＋ ${t("woStartEmpty")}</button>`;
   h+=`<h2 class="sec">✨ ${t("progLbl")}</h2>`+Object.keys(PROGS).map(progCard).join("");
   if(S.tpls.length) h+=`<h2 class="sec">${t("woMine")}</h2>`+S.tpls.map(tp=>tplCard(tp.name,tp.items,`data-tplstart="${tp.id}"`,`<button class="chip${S.arm==="tpl"+tp.id?" danger":""}" data-tpldel="${tp.id}">${S.arm==="tpl"+tp.id?t("woDelSure"):t("del")}</button>`)).join("");
   const past=pastWorkouts().slice(0,3);
@@ -417,7 +523,7 @@ function viewPass(){
  let h=`<div class="card wohead${wp?" prog pd-"+wp[1]:""}">${wp?`<button class="wolabel" data-prog="${wp[0]}">✨ ${esc(nm(PROGS[wp[0]]))} · ${wp[1]}</button>`:""}<input id="woname" class="woname" value="${esc(W.name)}" aria-label="${t("woName")}">
   <div class="muted small"><span id="woel">${t("woElapsed")(mins)}</span> · ${t("woProgress")(nd,W.items.length)}</div>
   <div class="bar"><i style="width:${W.items.length?Math.round(nd/W.items.length*100):0}%"></i></div>
-  <div class="row" style="margin-top:10px"><button class="chip" data-rest>⏸ ${t("restN")(60)}</button></div></div>`;
+  <div class="row" style="margin-top:10px"><button class="chip" data-rest>${ic("rest")} ${t("restN")(60)}</button></div></div>`;
  if(!W.items.length) h+=`<div class="empty">${t("woEmpty")}</div>`;
  h+=W.items.map((it,k)=>{const e=exById(it.id);if(!e)return "";return `<div class="card woitem${it.done?" isdone":""}">
   <div class="worow"><button class="check" data-wodone="${k}" aria-label="${t("done")}">${it.done?"✓":""}</button>
@@ -433,7 +539,7 @@ function viewPass(){
 // ---------- Timer ----------
 const HOLD=new Set(["Stomach_Vacuum","Plank","Side_Bridge","x_wallsit","x_singleleg","Downward_Facing_Balance"]);
 const defSec=e=>HOLD.has(e.id)?30:e.type==="strength"?40:30;
-const TIMERBTN=e=>`<button class="chip" data-timer="${e.id}">⏱ ${defSec(e)} s</button>`;
+const TIMERBTN=e=>`<button class="chip" data-timer="${e.id}">${ic("timer")} ${defSec(e)} s</button>`;
 const TM={open:false,running:false,dur:30,left:30,endAt:0,label:"",rest:false,fin:false,lastBeep:null};
 let actx=null,wlock=null;
 function unlockAudio(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume()}catch(e){}}
@@ -457,8 +563,8 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&TM.runnin
 function exList(list){
  if(!list.length) return `<div class="empty">${t("noEx")}</div>`;
  return list.map(e=>{const inWo=S.wo&&S.wo.items.some(i=>i.id===e.id);return `<div class="card ex" data-ex="${e.id}">${thumb(e)}<div class="exbody">
-  <h3>${nm(e)}</h3><div class="tags"><span class="tag t">${t("type")[e.type]}</span>${e.m.slice(0,2).map(x=>`<span class="tag">${nm(MUSCLES[x])}</span>`).join("")}${eqTags(e)}</div></div>
-  <button class="addbtn${inWo?" in":""}" data-add="${e.id}" aria-label="${t("addToWo")}">${inWo?"✓":"＋"}</button></div>`}).join("");
+  <h3>${nm(e)}</h3><div class="meta"><b class="ty ty-${e.type}">${t("type")[e.type]}</b> · ${e.m.slice(0,2).map(x=>nm(MUSCLES[x])).join(", ")}<br>${e.eq.length?e.eq.map(r=>r.split("|").map(a=>nm(EQUIP[a])).join(" / ")).join(" + "):t("bodyweight")}</div></div>
+  <button class="addbtn${inWo?" in":""}" data-add="${e.id}" aria-label="${t("addToWo")}">${inWo?ic("check"):ic("plus")}</button></div>`}).join("");
 }
 function typeSeg(){
  return `<div class="seg">${["all","strength","mobility","balance","cardio"].map(k=>`<button class="${S.type===k?"on":""}" data-type="${k}">${k==="all"?t("all"):ICON[k]+" "+t("type")[k]}</button>`).join("")}</div>`;
@@ -479,10 +585,10 @@ function viewHome(){
  const hr=new Date().getHours();const g=t("greet")[hr<5?0:hr<10?1:hr<18?2:3];
  let dateTxt=new Date().toLocaleDateString(S.lang==="sv"?"sv-SE":"en-GB",{weekday:"long",day:"numeric",month:"long"});dateTxt=dateTxt.charAt(0).toUpperCase()+dateTxt.slice(1);
  let h=(isIOS&&!standalone&&location.protocol==="https:"&&!store.get("tipDone",false))?`<div class="card tip"><span>📲 ${t("installTip")}</span><button class="chip" data-tipdone>${t("ok")}</button></div>`:"";
- if(S.wo&&S.wo.items.length){const nd=S.wo.items.filter(i=>i.done).length;h+=`<button class="card wobanner" data-tab="pass"><span>📋 <b>${t("woOngoing")}</b><br><span class="muted small">${esc(S.wo.name)} · ${t("woProgress")(nd,S.wo.items.length)}</span></span><span class="chip on">${t("woContinue")} ›</span></button>`}
+ if(S.wo&&S.wo.items.length){const nd=S.wo.items.filter(i=>i.done).length;h+=`<button class="card wobanner" data-tab="pass"><span>${ic("pass")} <b>${t("woOngoing")}</b><br><span class="muted small">${esc(S.wo.name)} · ${t("woProgress")(nd,S.wo.items.length)}</span></span><span class="chip on">${t("woContinue")} ›</span></button>`}
  h+=`<section class="hero"><p class="hdate">${dateTxt}</p><h1>${g}!</h1><p class="hq">${t("todayQ")}</p>
   <button class="herobtn" data-tab="body"><span class="hico">${bodyMini()}</span><span><b>${t("pickBody")}</b><small>${t("pickBodySub")}</small></span><span class="arr">›</span></button>
-  <div class="herorow"><button class="herosearch" data-tab="search">🔍 ${t("searchEx")}</button><button class="herosearch" data-tab="pass">📋 ${t("pass")}</button></div></section>`;
+  <div class="herorow"><button class="herosearch" data-tab="search">${ic("search")} ${t("searchEx")}</button><button class="herosearch" data-tab="pass">${ic("pass")} ${t("pass")}</button></div></section>`;
  h+=Object.keys(PROGS).map(progCard).join("");
  h+=`<h2 class="sec">${t("areas")}</h2><div class="areas">${AREAS.map(([m,side,lbl])=>`<button class="area" data-area="${m}" data-areaside="${side}">${lbl?t(lbl):nm(MUSCLES[m])}</button>`).join("")}</div>`;
  h+=`<h2 class="sec">${t("byType")}</h2><div class="types">${["strength","mobility","balance","cardio"].map(k=>`<button class="ttile tt-${k}" data-gotype="${k}"><span>${ICON[k]}</span>${t("type")[k]}<small>${EX.filter(e=>e.type===k&&has(e)).length}</small></button>`).join("")}</div>`;
@@ -491,7 +597,7 @@ function viewHome(){
  const w=weekInfo();
  h+=`<h2 class="sec">${t("week")}</h2><div class="card"><div class="wk">${w.days.map((d,i)=>`<span class="wd${w.active.has(d)?" on":""}${i===w.dow?" today":""}"><i></i>${t("days")[i]}</span>`).join("")}</div><p class="muted small" style="margin:10px 0 0">${t("weekTxt")(w.n,w.active.size)}</p></div>`;
  const favs=EX.filter(e=>S.favs.includes(e.id)).slice(0,3);
- if(favs.length) h+=`<h2 class="sec">⭐ ${t("favs")}</h2>${exList(favs)}`;
+ if(favs.length) h+=`<h2 class="sec">${ic("star")} ${t("favs")}</h2>${exList(favs)}`;
  const eqNames=S.equip.filter(k=>EQUIP[k]).map(k=>EQUIP[k].i+" "+nm(EQUIP[k])).join(" · ")||t("onlyBody");
  h+=`<div class="card eqline"><span><span class="muted small">${t("yourEq")}</span><br>${eqNames}</span><button class="chip" data-tab="equip">${t("change")}</button></div>`;
  return h;
@@ -515,18 +621,18 @@ function viewEquip(){
 function viewHist(){
  let h="";
  const favs=EX.filter(e=>S.favs.includes(e.id));
- if(favs.length) h+=`<h2>⭐ ${t("favs")}</h2>${exList(favs)}`;
+ if(favs.length) h+=`<h2>${ic("star")} ${t("favs")}</h2>${exList(favs)}`;
  h+=`<h2>${t("recent")}</h2>`;
  if(!S.log.length) return h+`<div class="empty">${t("histEmpty")}</div>`;
  const byDay={};S.log.slice().reverse().forEach(l=>{(byDay[l.date]=byDay[l.date]||[]).push(l)});
  for(const [d,ls] of Object.entries(byDay)){
   h+=`<div class="card"><b>${fmtDay(d)}</b>
   ${ls.map((l,k)=>{const e=EX.find(x=>x.id===l.exerciseId);if(!e)return "";
-   const head=(l.workoutId&&(k===0||ls[k-1].workoutId!==l.workoutId))?`<div class="wohist"><span>📋 <b>${esc(l.workoutName||t("pass"))}</b></span><button class="chip" data-rerun="${l.workoutId}">↺ ${t("woRerun")}</button></div>`:"";
-   if(S.edit===l.id) return head+`<div class="entry"><div class="ename">${ICON[e.type]} ${esc(nm(e))}</div>
+   const head=(l.workoutId&&(k===0||ls[k-1].workoutId!==l.workoutId))?`<div class="wohist"><span>${ic("pass")} <b>${esc(l.workoutName||t("pass"))}</b></span><button class="chip" data-rerun="${l.workoutId}">↺ ${t("woRerun")}</button></div>`:"";
+   if(S.edit===l.id) return head+`<div class="entry"><div class="ename"><span class="eico">${ICON[e.type]}</span>${esc(nm(e))}</div>
     <textarea id="editnote" rows="3" placeholder="${t("notePh")}">${esc(l.note)}</textarea>
     <div class="row"><button class="chip on" data-savenote="${l.id}">${t("save")}</button><button class="chip" data-canceledit>${t("cancel")}</button><button class="chip danger" data-dellog="${l.id}">${t("del")}</button></div></div>`;
-   return head+`<div class="entry${l.workoutId?" inwo":""}"><div class="erow"><span class="ename">${ICON[e.type]} ${esc(nm(e))} <small class="muted">${fmtTime(l.at)}</small></span>
+   return head+`<div class="entry${l.workoutId?" inwo":""}"><div class="erow"><span class="ename"><span class="eico">${ICON[e.type]}</span><span>${esc(nm(e))} <small class="muted">${fmtTime(l.at)}</small></span></span>
     <span class="row"><button class="chip" data-editlog="${l.id}">${t("edit")}</button><button class="chip" data-again="${e.id}">${t("again")}</button></span></div>
     <div class="note${l.note?"":" muted"}">${l.note?esc(l.note):t("noNote")}</div></div>`}).join("")}</div>`;
  }
@@ -534,12 +640,12 @@ function viewHist(){
 }
 function viewEx(){
  const e=EX.find(x=>x.id===S.ex);const fav=S.favs.includes(e.id);
- return `<button class="back" data-backbtn>${t("backBtn")}</button>
+ return `<button class="back" data-backbtn>${ic("back")} ${t("backBtn").replace(/^[‹<]\s*/,"")}</button>
  ${e.img&&e.img.length?`<div class="frames">${e.img.map(u=>`<img src="${u}" alt="${nm(e)}">`).join("")}</div><p class="hint">${t("frames")}</p>`:`<div class="big">${ICON[e.type]}<small>${t("noImg")}</small></div>`}
- <h2>${nm(e)}</h2><div class="tags"><span class="tag t">${t("type")[e.type]}</span><span class="tag">${t("lvl")[e.lvl]||""}</span>${e.m.map(x=>`<span class="tag">${nm(MUSCLES[x])}</span>`).join("")}${eqTags(e)}</div>
- <div class="card" style="margin-top:12px"><b>${t("steps")}</b><ol>${e.st[S.lang].map(s=>`<li>${s}</li>`).join("")}</ol></div>
- <div class="card tmcard"><b>⏱ ${t("timer")}</b><p class="muted small" style="margin:4px 0 10px">${t("timerHint")}</p>
-  <div class="row"><button class="chip on" data-timer="${e.id}">▶ ${t("startN")(defSec(e))}</button><button class="chip" data-rest>⏸ ${t("restN")(60)}</button></div></div>
+ <h2 class="extitle">${nm(e)}</h2><div class="tags"><span class="tag t">${t("type")[e.type]}</span><span class="tag">${t("lvl")[e.lvl]||""}</span>${e.m.map(x=>`<span class="tag">${nm(MUSCLES[x])}</span>`).join("")}${eqTags(e)}</div>
+ <div class="card" style="margin-top:14px"><b>${t("steps")}</b><ol class="steps">${e.st[S.lang].map(s=>`<li>${s}</li>`).join("")}</ol></div>
+ <div class="card tmcard"><b>${ic("timer")} ${t("timer")}</b><p class="muted small" style="margin:4px 0 10px">${t("timerHint")}</p>
+  <div class="row"><button class="chip on" data-timer="${e.id}">▶ ${t("startN")(defSec(e))}</button><button class="chip" data-rest>${ic("rest")} ${t("restN")(60)}</button></div></div>
  ${(()=>{const L=lastLog(e.id);return `<div class="card logcard"><b>${t("logTitle")}</b>
   ${L?`<p class="last"><span class="muted">${t("last")} ${fmtDay(L.date)}:</span> ${L.note?esc(L.note):`<span class="muted">${t("noNote")}</span>`}</p>`:""}
   <textarea id="note" rows="3" placeholder="${t("notePh")}"></textarea>
@@ -554,7 +660,7 @@ function render(){
  document.documentElement.lang=S.lang;$("lang").textContent=S.lang==="sv"?"EN":"SV";
  const v=S.ex?viewEx():{prog:viewProg,pass:viewPass,home:viewHome,body:viewBody,search:viewSearch,equip:viewEquip,hist:viewHist}[S.tab]();
  $("app").innerHTML=v;
- $("nav").innerHTML=[["home","🏠"],["body","🧍"],["search","🔍"],["pass","📋"],["hist","📅"]].map(([k,i])=>`<button class="${(S.tab===k||(k==="pass"&&S.tab==="prog"))&&!S.ex?"on":""}" data-tab="${k}"><span>${i}${k==="pass"&&S.wo&&S.wo.items.length?`<em class="badge">${S.wo.items.length}</em>`:""}</span>${t(k)}</button>`).join("");
+ $("nav").innerHTML=[["home",ic("home")],["body",ic("body")],["search",ic("search")],["pass",ic("pass")],["hist",ic("hist")]].map(([k,i])=>`<button class="${(S.tab===k||(k==="pass"&&S.tab==="prog"))&&!S.ex?"on":""}" data-tab="${k}"><span>${i}${k==="pass"&&S.wo&&S.wo.items.length?`<em class="badge">${S.wo.items.length}</em>`:""}</span>${t(k)}</button>`).join("");
  const q=$("q");if(q){q.oninput=()=>{S.q=q.value;const pos=q.selectionStart;render();const n=$("q");n.focus();n.setSelectionRange(pos,pos)}}
  renderDock();
 }
@@ -567,14 +673,14 @@ function renderDock(){
   h+=`<div class="selbar${anS}"><span><b>${nm(MUSCLES[S.muscle])}</b><br><span class="sbn">${t("nEx")(n)}</span></span><button class="sbgo" data-showlist>${t("showList")} ↓</button><button class="sbx" data-m="${S.muscle}" aria-label="${t("close")}">×</button></div>`}
  h+=timerHtml().replace('class="timer','class="timer'+anT);
  $("dock").innerHTML=h;
- document.body.style.paddingBottom=(84+$("dock").offsetHeight)+"px";
+ document.body.style.paddingBottom=(106+$("dock").offsetHeight)+"px";
  if(listObs){listObs.disconnect();listObs=null}
  const el=$("exlist");
  if(el&&"IntersectionObserver" in window){listObs=new IntersectionObserver(es=>{const v=es[0].isIntersecting||es[0].boundingClientRect.top<0;if(v!==listVisible){listVisible=v;renderDock()}});listObs.observe(el)}
 }
 function timerHtml(){
  if(!TM.open)return "";const r=tmRemaining();
- return `<div class="timer${TM.fin?" fin":""}"><div class="tmtop"><span class="tmlbl">${TM.rest?"⏸ "+t("rest"):"⏱ "+esc(TM.label)}</span><button class="sbx" data-tmclose aria-label="${t("close")}">×</button></div>
+ return `<div class="timer${TM.fin?" fin":""}"><div class="tmtop"><span class="tmlbl">${TM.rest?ic("rest")+" "+t("rest"):ic("timer")+" "+esc(TM.label)}</span><button class="sbx" data-tmclose aria-label="${t("close")}">×</button></div>
   <div class="tmmain"><span id="tmdig" class="tmdig">${TM.fin?t("tmDone"):fmtMS(r)}</span>
   <span class="row"><button class="tmbtn" data-tmtoggle aria-label="${TM.running?t("pause"):t("play")}">${TM.running?"❚❚":"▶"}</button><button class="tmbtn sec" data-tmreset aria-label="${t("reset")}">↺</button><button class="tmbtn sec" data-tmplus>+15</button></span></div>
   <div class="tmpre">${[20,30,45,60,90].map(n=>`<button class="tmchip${TM.dur===n?" on":""}" data-tmset="${n}">${n} s</button>`).join("")}</div></div>`;
