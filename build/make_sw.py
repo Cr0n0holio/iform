@@ -1,5 +1,5 @@
 # Skapar sw.js (service worker) med en lista över alla filer som ska fungera utan nät.
-# Kör: python3 make_sw.py <sökväg till app-mappen>. Höj VERSION vid varje ny release.
+# Kör: python3 build/make_sw.py . efter varje ändring. Versionen räknas fram ur filernas innehåll.
 import os, sys, json, hashlib
 root = sys.argv[1]
 files = []
@@ -13,7 +13,7 @@ h = hashlib.sha1()
 for p in files:
     with open(os.path.join(root, p), "rb") as fh: h.update(p.encode()); h.update(fh.read())
 version = h.hexdigest()[:10]
-core = ["./", "index.html", "data/ovningar.js", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"]
+core = ["./", "index.html", "css/app.css", "js/content.js", "js/icons.js", "js/bodymap.js", "js/app.js", "data/ovningar.js", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"]
 rest = [p for p in files if p not in core]
 sw = f"""// iForm service worker – genereras av make_sw.py. Version ändras automatiskt när filerna ändras.
 const VERSION = "iform-{version}";
@@ -22,7 +22,8 @@ const REST = {json.dumps(rest)};
 self.addEventListener("install", e => {{
   e.waitUntil((async () => {{
     const c = await caches.open(VERSION);
-    await c.addAll(CORE);
+    // cache: "reload" så att inte gamla kopior från webbläsarens minne följer med.
+    await c.addAll(CORE.map(u => new Request(u, {{cache: "reload"}})));
     // Bilderna hämtas i bakgrunden; ett fel på en bild stoppar inte installationen.
     await Promise.all(REST.map(u => c.add(u).catch(() => null)));
     self.skipWaiting();
@@ -37,7 +38,7 @@ self.addEventListener("activate", e => {{
 self.addEventListener("fetch", e => {{
   const req = e.request;
   if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
-  const isPage = req.mode === "navigate" || /\\.(js|webmanifest|html)$/.test(new URL(req.url).pathname);
+  const isPage = req.mode === "navigate" || /\\.(js|css|webmanifest|html)$/.test(new URL(req.url).pathname);
   e.respondWith((async () => {{
     const c = await caches.open(VERSION);
     if (isPage) {{
