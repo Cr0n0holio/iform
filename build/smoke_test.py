@@ -81,6 +81,18 @@ def main():
         click('[data-wodone="0"]'); click("[data-wofinish]"); check(S("S.tab") == "prog", "programpass klart")
         check(S("progStat('fem').next.k") == "B", "nästa pass är B")
         click('[data-tab="pass"]'); check(S("S.tab") == "pass", "tillbaka till Pass")
+        # Alla program: övningarna finns, varje dag har färg och ger minst 4 övningar med bara hantlar
+        bad = S("""(()=>{const out=[],eq=S.equip;S.equip=["dumbbells"];
+          for(const [pk,P] of Object.entries(PROGS))for(const d of P.days){
+            d.items.flat().forEach(i=>{if(!exById(i))out.push(pk+":"+i)});
+            if(progIds(d).length<4)out.push(pk+d.k+" har bara "+progIds(d).length);
+            if(!P.theme.days[d.k])out.push(pk+d.k+" saknar färg")}
+          S.equip=eq;return out})()""")
+        check(bad == [], "program: " + ", ".join(bad))
+        check(pg.locator("#app .pcard").count() == S("Object.keys(PROGS).length"), "alla program på Pass")
+        click('.pcard[data-prog="puls"]'); check(S("S.prog") == "puls" and pg.locator(".pview").count() == 1, "öppna Puls hemma")
+        click('nav [data-tab="home"]'); check(pg.locator("#app .pcard").count() == 1 and pg.locator("#app .pcard").first.get_attribute("data-prog") == "fem", "Hem visar mitt program")
+        click(".morep"); check(S("S.tab") == "pass", "se alla program")
         # Sök och utrustning
         click('nav [data-tab="home"]'); click('[data-gotype="mobility"]'); check(S("S.tab") == "search" and S("S.type") == "mobility", "typ från Hem")
         click('[data-type="all"]'); click('[data-sq="hantel"]'); check(S("S.q") == "hantel", "sökförslag")

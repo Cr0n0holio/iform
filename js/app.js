@@ -72,35 +72,44 @@ function progStat(pk){
 const progName=(pk,d)=>`${nm(PROGS[pk])} ${d.k}: ${nm(d)}`;
 function startProg(key){const [pk,k]=key.split(":");const d=PROGS[pk].days.find(x=>x.k===k);if(d)startWo(progName(pk,d),progIds(d),null,key)}
 const pdots=n=>[0,1,2].map(i=>`<i class="${i<n?"on":""}">${i<n?ic("check"):""}</i>`).join("")+(n>3?`<b>+${n-3}</b>`:"");
-const progBadge=mine=>mine?`${ic("heart")} ${t("progMine")}`:`${ic("spark")} ${t("progNew")}`;
+const progBadge=(mine,used)=>mine?`${ic("heart")} ${t("progMine")}`:`${ic("spark")} ${used?t("progLbl"):t("progNew")}`;
+// Programmets färger som CSS-variabler (se theme i content.js).
+const rgba=(h,a)=>`rgba(${[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(",")},${a})`;
+function progVars(P){const T=P.theme,c=T.c;
+ return `--pgrad:linear-gradient(125deg,${c[0]},${c[1]} 35%,${c[2]} 68%,${c[3]});--pline:linear-gradient(90deg,${c[0]},${c[1]},${c[2]});--pc:${T.pc};--pcl:${T.pcl};--pdk:${T.dk};--psh:${rgba(T.pc,.6)};--pb1:${T.blob[0]};--pb2:${T.blob[1]}`}
+const dayVars=(P,k)=>{const d=P.theme.days[k];return `--pg:linear-gradient(135deg,${d[0]},${d[1]})`};
+const progColors=pk=>{const T=PROGS[pk].theme;return [...T.c,"#ffffff",...T.blob]};
+// Programmet som visas på Hem: ditt valda, annars det du senast körde, annars det första.
+function homeProg(){if(S.focus&&PROGS[S.focus])return S.focus;
+ const l=[...S.log].reverse().find(x=>x.workoutProg&&PROGS[x.workoutProg.split(":")[0]]);return l?l.workoutProg.split(":")[0]:Object.keys(PROGS)[0]}
 const SPARKS=[[4,90,0,16],[84,10,.7,14],[70,52,1.4,22],[18,70,.4,12],[92,78,1.9,16],[46,8,1.1,12],[58,88,2.3,14]];
 const sparks=()=>SPARKS.map(([x,y,dl,sz])=>`<span class="spark" style="left:${x}%;top:${y}%;animation-delay:${dl}s;font-size:${sz}px" aria-hidden="true">✦</span>`).join("");
 function progCard(pk){
  const st=progStat(pk),mine=S.focus===pk;
- return `<button class="pcard" data-prog="${pk}">${sparks()}<span class="pcbadge">${progBadge(mine)}</span><b class="pctitle">${nm(st.P)}</b>
+ return `<button class="pcard" data-prog="${pk}" style="${progVars(st.P)}">${sparks()}<span class="pcbadge">${progBadge(mine,st.total)}</span><b class="pctitle">${nm(st.P)}</b>
   <span class="pcsub">${mine||st.total?t("progNextLbl")(st.next.k,nm(st.next)):nm(st.P.tag)}</span>${mine||st.total?`<span class="pweek">${pdots(st.week)}</span>`:""}<span class="pcarr" aria-hidden="true">${ic("chev")}</span></button>`;
 }
 function viewProg(){
  const pk=S.prog,st=progStat(pk),P=st.P,mine=S.focus===pk;
- let h=`<button class="back" data-tab="pass">${ic("back")} ${t("pass")}</button>
+ let h=`<button class="back" data-tab="pass">${ic("back")} ${t("pass")}</button><div class="pview" style="${progVars(P)}">
  <section class="phero"><span class="blob b1"></span><span class="blob b2"></span>${sparks()}
-  <span class="pbadge">${progBadge(mine)}</span>
+  <span class="pbadge">${progBadge(mine,st.total)}</span>
   <h1 class="ptitle"><span class="shine">${nm(P)}</span></h1><p class="ptag">${nm(P.tag)}</p>
   <div class="pweek">${pdots(st.week)}<span>${t("progWeek")(st.week)}</span></div>
   <button class="pcta" data-progstart="${pk}:${st.next.k}">${ic("play")} ${t("progStartNext")(st.next.k,nm(st.next))}</button></section>
  <p class="pintro">${nm(P.intro)}</p>`;
- h+=P.days.map(d=>{const ids=progIds(d),nx=d===st.next;return `<div class="card pday pd-${d.k}${nx?" next":""}">
+ h+=P.days.map(d=>{const ids=progIds(d),nx=d===st.next;return `<div class="card pday${nx?" next":""}" style="${dayVars(P,d.k)}">
   <div class="pdhead"><span class="pletter">${d.k}</span><span><b>${nm(d)}</b><br><span class="muted small">${t("woNEx")(ids.length)}</span></span>${nx?`<span class="pnext">${t("progNext")}</span>`:""}</div>
   ${thumbs(ids)}<div class="pnames">${ids.map(i=>`<button class="pname" data-ex="${i}">${esc(nm(exById(i)))} ${ic("chev")}</button>`).join("")}</div>
   <button class="pgo" data-progstart="${pk}:${d.k}">${ic("play")} ${t("progStartK")(d.k)}</button></div>`}).join("");
  h+=`<div class="card ptips"><h3>${ic("spark")} ${t("progHow")}</h3><ul>${P.tips[S.lang].map(x=>`<li>${x}</li>`).join("")}</ul>${st.total?`<p class="muted small">${t("progTotal")(st.total)}</p>`:""}</div>
-  <button class="btn pfocus${mine?" on":""}" data-progfocus="${pk}">${ic("heart")} ${mine?t("progPicked"):t("progPick")}</button>`;
+  <button class="btn pfocus${mine?" on":""}" data-progfocus="${pk}">${ic("heart")} ${mine?t("progPicked"):t("progPick")}</button></div>`;
  return h;
 }
-function confetti(n){
+function confetti(n,colors){
  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  const box=document.createElement("div");box.className="confetti";box.setAttribute("aria-hidden","true");
- const C=["#38bdf8","#f9a8d4","#ffffff","#a855f7","#ec4899","#fde047","#7dd3fc"];
+ const C=colors||["#38bdf8","#f9a8d4","#ffffff","#a855f7","#ec4899","#fde047","#7dd3fc"];
  for(let i=0;i<(n||90);i++){const p=document.createElement("i");p.style.left=Math.random()*100+"vw";p.style.background=C[i%C.length];
   p.style.animationDelay=Math.random()*.5+"s";p.style.animationDuration=(1.8+Math.random()*1.5)+"s";
   p.style.setProperty("--dx",(Math.random()*180-90)+"px");p.style.setProperty("--r",(Math.random()*900-450)+"deg");
@@ -131,7 +140,7 @@ function finishWo(){
  const pr=S.wo.prog;store.set("log",S.log);S.wo=null;saveWo();window.scrollTo(0,0);
  const msg=(pr?t("progDone"):t("woFinished"))+(pbs?" "+t("pbNewN")(pbs):"");
  if(pr){S.prog=pr.split(":")[0];S.tab="prog"}else S.tab="hist";
- toast(msg,pbs?3000:1400);if(pr||pbs)setTimeout(()=>confetti(pr?90:60),60);
+ toast(msg,pbs?3000:1400);if(pr||pbs)setTimeout(()=>confetti(pr?90:60,pr&&PROGS[S.prog]?progColors(S.prog):null),60);
  return true;
 }
 function saveTpl(){
@@ -156,7 +165,7 @@ function tplCard(name,ids,startAttr,extra){
 function viewPass(){
  if(!S.wo){
   let h=`<h2>${ic("pass")} ${t("pass")}</h2><p class="muted">${t("woIntro")}</p><button class="btn" data-wonew>${ic("plus")} ${t("woStartEmpty")}</button>`;
-  h+=`<h2 class="sec">${ic("spark")} ${t("progLbl")}</h2>`+Object.keys(PROGS).map(progCard).join("");
+  h+=`<h2 class="sec">${ic("spark")} ${t("progLbl")}</h2>`+Object.keys(PROGS).sort((a,b)=>(b===S.focus)-(a===S.focus)).map(progCard).join("");
   if(S.tpls.length) h+=`<h2 class="sec">${t("woMine")}</h2>`+S.tpls.map(tp=>tplCard(tp.name,tp.items,`data-tplstart="${tp.id}"`,`<button class="chip${S.arm==="tpl"+tp.id?" danger":""}" data-tpldel="${tp.id}">${S.arm==="tpl"+tp.id?t("woDelSure"):t("del")}</button>`)).join("");
   const past=pastWorkouts().slice(0,3);
   if(past.length) h+=`<h2 class="sec">${t("woAgain")}</h2>`+past.map(w=>tplCard(`${w.name} · ${fmtDay(w.date)}`,w.items,`data-rerun="${w.id}"`)).join("");
@@ -165,7 +174,7 @@ function viewPass(){
  }
  const W=S.wo,nd=W.items.filter(i=>i.done).length,mins=Math.max(0,Math.floor((Date.now()-W.startedAt)/60000));
  const wp=W.prog&&W.prog.split(":");
- let h=`<div class="card wohead${wp?" prog pd-"+wp[1]:""}">${wp?`<button class="wolabel" data-prog="${wp[0]}">${ic("spark")} ${esc(nm(PROGS[wp[0]]))} · ${wp[1]}</button>`:""}<input id="woname" class="woname" value="${esc(W.name)}" aria-label="${t("woName")}">
+ let h=`<div class="card wohead${wp?" prog":""}"${wp&&PROGS[wp[0]]?` style="${progVars(PROGS[wp[0]])};${dayVars(PROGS[wp[0]],wp[1])}"`:""}>${wp?`<button class="wolabel" data-prog="${wp[0]}">${ic("spark")} ${esc(nm(PROGS[wp[0]]))} · ${wp[1]}</button>`:""}<input id="woname" class="woname" value="${esc(W.name)}" aria-label="${t("woName")}">
   <div class="muted small"><span id="woel">${t("woElapsed")(mins)}</span> · ${t("woProgress")(nd,W.items.length)}</div>
   <div class="bar"><i style="width:${W.items.length?Math.round(nd/W.items.length*100):0}%"></i></div>
   <div class="row" style="margin-top:10px"><button class="chip" data-rest>${ic("rest")} ${t("restN")(60)}</button></div></div>`;
@@ -231,7 +240,7 @@ function viewHome(){
  h+=`<section class="hero"><p class="hdate">${dateTxt}</p><h1>${g}!</h1><p class="hq">${t("todayQ")}</p>
   <button class="herobtn" data-tab="body"><span class="hico">${bodyMini()}</span><span><b>${t("pickBody")}</b><small>${t("pickBodySub")}</small></span><span class="arr">${ic("chev")}</span></button>
   <div class="herorow"><button class="herosearch" data-tab="search">${ic("search")} ${t("searchEx")}</button><button class="herosearch" data-tab="pass">${ic("pass")} ${t("pass")}</button></div></section>`;
- h+=Object.keys(PROGS).map(progCard).join("");
+ {const n=Object.keys(PROGS).length;h+=progCard(homeProg())+(n>1?`<button class="linkbtn morep" data-tab="pass">${t("allProgs")(n)} ${ic("chev")}</button>`:"")}
  {const lb=store.get("lastBackup",0);if(S.log.length>=5&&Date.now()-lb>14*864e5)h+=`<div class="card bkremind"><span class="eico">${ic("save")}</span><span class="bkr"><b>${t("bkRemind")}</b><br><span class="muted small">${t("bkRemindSub")(S.log.length)}</span></span><button class="chip on" data-bksave>${t("bkSaveShort")}</button></div>`}
  h+=`<h2 class="sec">${t("areas")}</h2><div class="areas">${AREAS.map(([m,side,lbl])=>`<button class="area" data-area="${m}" data-areaside="${side}">${lbl?t(lbl):nm(MUSCLES[m])}</button>`).join("")}</div>`;
  h+=`<h2 class="sec">${t("byType")}</h2><div class="types">${["strength","mobility","balance","cardio"].map(k=>`<button class="ttile tt-${k}" data-gotype="${k}"><span>${ICON[k]}</span>${t("type")[k]}<small>${EX.filter(e=>e.type===k&&has(e)).length}</small></button>`).join("")}</div>`;
@@ -372,7 +381,7 @@ const ACT={
  tplstart:v=>{const tp=S.tpls.find(x=>x.id===v);if(tp)startWo(tp.name,tp.items,tp.id)},
  tpldel:(v,el,armed)=>{if(armed==="tpl"+v){S.tpls=S.tpls.filter(x=>x.id!==v);store.set("tpls",S.tpls);toast(t("deleted"))}else S.arm="tpl"+v},
  progstart:v=>startProg(v),
- progfocus:v=>{const on=S.focus!==v;S.focus=on?v:null;store.set("focus",S.focus);toast(on?t("progPickedT"):t("progUnpickedT"));if(on)setTimeout(()=>confetti(50),60)},
+ progfocus:v=>{const on=S.focus!==v;S.focus=on?v:null;store.set("focus",S.focus);toast(on?t("progPickedT"):t("progUnpickedT"));if(on)setTimeout(()=>confetti(50,progColors(v)),60)},
  prog:v=>{S.prog=v;goTab("prog")},
  bstart:v=>{const b=BUILTIN.find(x=>x.id===v);if(b)startWo(nm(b),b.items)},
  rerun:v=>{const w=pastWorkouts().find(x=>x.id===v);if(w)startWo(w.name,w.items,null,w.prog)},
