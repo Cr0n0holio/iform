@@ -10,10 +10,12 @@ for r, _, fl in os.walk(root):
         files.append(p)
 files.sort()
 h = hashlib.sha1()
+with open(__file__, "rb") as fh: h.update(fh.read())  # ny version även när bara det här skriptet ändras
 for p in files:
     with open(os.path.join(root, p), "rb") as fh: h.update(p.encode()); h.update(fh.read())
 version = h.hexdigest()[:10]
 core = ["./", "index.html", "css/app.css", "js/content.js", "js/icons.js", "js/bodymap.js", "js/sets.js", "js/app.js", "data/ovningar.js", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"]
+core = [p for p in core if p == "./" or p in files]  # bara filer som finns
 rest = [p for p in files if p not in core]
 sw = f"""// iForm service worker – genereras av make_sw.py. Version ändras automatiskt när filerna ändras.
 const VERSION = "iform-{version}";
