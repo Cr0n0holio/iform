@@ -21,7 +21,7 @@ const T={
   front:"Framsida",back:"Baksida",tap:"Tryck på en muskel för att se övningar",
   nEx:n=>`${n} ${n===1?"övning":"övningar"}`,exFor:"Övningar för",
   // Övningar
-  type:{strength:"Styrka",mobility:"Rörlighet",balance:"Balans",cardio:"Kondition"},
+  type:{strength:"Styrka",mobility:"Rörlighet",balance:"Balans",cardio:"Kondition",yoga:"Yoga"},
   lvl:{beginner:"Nybörjare",intermediate:"Medel",expert:"Avancerad"},
   noEx:"Inga övningar passar din utrustning här än.",equipment:"Utrustning",bodyweight:"Kroppsvikt",steps:"Så gör du",
   frames:"Bilden växlar mellan start- och slutläge.",noImg:"Bild saknas för den här övningen",
@@ -64,7 +64,7 @@ const T={
   progPick:"Gör till mitt program",progPicked:"Mitt program · tryck för att släppa",
   progPickedT:"Programmet är ditt ✨",progUnpickedT:"Programmet är inte längre valt",
   progDone:"Snyggt jobbat! ✨ Passet är klart",progNextLbl:(k,n)=>`Nästa: pass ${k} · ${n}`,progNext:"Nästa",
-  progTotal:n=>`${n} pass klara totalt`,
+  progTotal:n=>`${n} pass klara totalt`,allProgs:n=>`Se alla ${n} program`,
   // Set och utveckling
   setAdd:"Lägg till set",sameSets:"Samma set som förra",reps:"Reps",kg:"Kg",sec:"Sek",toSec:"Räkna i sekunder i stället",
   toReps:"Räkna i reps i stället",setDel:"Ta bort set",progTitle:"Din utveckling",pb:"Personbästa",pbNew:"Nytt personbästa!",
@@ -95,7 +95,7 @@ const T={
   front:"Front",back:"Back",tap:"Tap a muscle to see exercises",nEx:n=>`${n} ${n===1?"exercise":"exercises"}`,
   exFor:"Exercises for",
   // Övningar
-  type:{strength:"Strength",mobility:"Mobility",balance:"Balance",cardio:"Cardio"},
+  type:{strength:"Strength",mobility:"Mobility",balance:"Balance",cardio:"Cardio",yoga:"Yoga"},
   lvl:{beginner:"Beginner",intermediate:"Intermediate",expert:"Advanced"},
   noEx:"No exercises match your equipment here yet.",equipment:"Equipment",bodyweight:"Bodyweight",
   steps:"How to do it",frames:"The image switches between start and end position.",
@@ -140,6 +140,7 @@ const T={
   progPick:"Make it my program",progPicked:"My program · tap to unpick",progPickedT:"The program is yours ✨",
   progUnpickedT:"Program no longer picked",progDone:"Great job! ✨ Workout complete",
   progNextLbl:(k,n)=>`Next: workout ${k} · ${n}`,progNext:"Next",progTotal:n=>`${n} workouts done in total`,
+  allProgs:n=>`See all ${n} programs`,
   // Set och utveckling
   setAdd:"Add set",sameSets:"Same sets as last time",reps:"Reps",kg:"Kg",sec:"Sec",toSec:"Count seconds instead",
   toReps:"Count reps instead",setDel:"Remove set",progTitle:"Your progress",pb:"Personal best",pbNew:"New personal best!",
@@ -171,7 +172,7 @@ const EQUIP = {
  pullup:{sv:"Pull-up-stång",en:"Pull-up bar",icon:"pullup"}, bench:{sv:"Träningsbänk",en:"Bench",icon:"bench"},
  rope:{sv:"Hopprep",en:"Jump rope",icon:"rope"},
  roller:{sv:"Foam roller",en:"Foam roller",icon:"roller"}, chair:{sv:"Stol/pall",en:"Chair/step",icon:"chair"},
- ball:{sv:"Pilatesboll",en:"Exercise ball",icon:"ball"}
+ ball:{sv:"Pilatesboll",en:"Exercise ball",icon:"ball"}, mat:{sv:"Yogamatta",en:"Yoga mat",icon:"mat"}
 };
 
 // Snabbval på Hem: [muskel, sida av kroppen, egen etikett].
@@ -188,6 +189,7 @@ const BUILTIN=[
 
 // Program med dagar som roterar. Varje rad i "items" är en lista med alternativ:
 // den första övningen som passar användarens utrustning väljs.
+// theme: färger för kort, rubrik och dagar (c = bakgrund, pc = accent, pcl = accent i mörkt läge, dk = knapptext).
 const PROGS={fem:{sv:"Feminin form",en:"Feminine shape",
  tag:{sv:"Säte · höfter · midja · hållning",en:"Glutes · hips · waist · posture"},
  intro:{sv:"Ett program för rundare säte, starka höfter, en stadig midja och en mjuk, rak hållning. Tre pass som du roterar mellan, i din egen takt.",
@@ -198,15 +200,88 @@ const PROGS={fem:{sv:"Feminin form",en:"Feminine shape",
   {k:"A",sv:"Säte och höfter",en:"Glutes and hips",items:[["Barbell_Hip_Thrust"],["Plie_Dumbbell_Squat","Bodyweight_Squat"],["Dumbbell_Rear_Lunge","Bodyweight_Walking_Lunge"],["x_clam"],["x_sideraise"],["Glute_Kickback","Leg_Lift"]]},
   {k:"B",sv:"Ben och midja",en:"Legs and waist",items:[["Stiff-Legged_Dumbbell_Deadlift","Single_Leg_Glute_Bridge"],["x_curtsy"],["Split_Squat_with_Dumbbells","Dumbbell_Lunges","Bodyweight_Walking_Lunge"],["Single_Leg_Glute_Bridge","Butt_Lift_Bridge"],["Stomach_Vacuum"],["Dead_Bug"]]},
   {k:"C",sv:"Hållning och rörlighet",en:"Posture and mobility",items:[["x_wallangel"],["Reverse_Flyes","Band_Pull_Apart","x_birddog"],["x_birddog"],["Kneeling_Hip_Flexor"],["Ankle_On_The_Knee"],["Standing_Hip_Circles"],["Cat_Stretch"]]}
- ]}};
+ ],
+ theme:{c:["#0ea5e9","#8b5cf6","#db2777","#f43f5e"],pc:"#db2777",pcl:"#f472b6",dk:"#be185d",blob:["#f9a8d4","#7dd3fc"],
+  days:{A:["#f472b6","#e11d48"],B:["#a855f7","#db2777"],C:["#0ea5e9","#7c3aed"]}}},
+
+grund:{sv:"Stark grund",en:"Strong foundation",
+ tag:{sv:"Helkropp · styrka · för nybörjare",en:"Full body · strength · for beginners"},
+ intro:{sv:"Ett helkroppsprogram för dig som vill bli starkare överlag. Tre pass med knäböj, press, rodd och bål som du roterar mellan. En bra start om du är ny eller börjar om.",
+  en:"A full-body program for getting stronger all round. Three workouts with squats, presses, rows and core that you rotate between. A good start if you are new or starting over."},
+ tips:{sv:["Kör tre pass i veckan, A, B och C i tur och ordning, med en vilodag emellan.","Börja med 2–3 set på 8–12 reps. Välj en vikt där de sista repsen känns tunga men tekniken håller.","Logga reps (och vikt om du vill). Klarar du samma siffror två gånger föreslår appen nästa steg.","Hellre lugna, kontrollerade rörelser än tung vikt. Andas ut när det är som tyngst."],
+  en:["Do three workouts a week, A, B and C in turn, with a rest day in between.","Start with 2–3 sets of 8–12 reps. Pick a weight where the last reps feel hard but your form holds.","Log reps (and weight if you like). When you hit the same numbers twice, the app suggests the next step.","Slow, controlled moves beat heavy weights. Breathe out on the hardest part."]},
+ days:[
+  {k:"A",sv:"Ben och press",en:"Legs and press",items:[["Goblet_Squat","Dumbbell_Squat","Bodyweight_Squat"],["Pushups","Incline_Push-Up"],["One-Arm_Dumbbell_Row","Superman"],["Stiff-Legged_Dumbbell_Deadlift","Butt_Lift_Bridge"],["Dumbbell_Shoulder_Press","Arnold_Dumbbell_Press","Push_Up_to_Side_Plank"],["Plank"]]},
+  {k:"B",sv:"Utfall och rodd",en:"Lunges and row",items:[["Dumbbell_Lunges","Bodyweight_Walking_Lunge"],["Alternating_Floor_Press","Push-Up_Wide"],["Bent_Over_Two-Dumbbell_Row","Superman"],["Butt_Lift_Bridge"],["Side_Lateral_Raise","Front_Dumbbell_Raise"],["Dead_Bug"]]},
+  {k:"C",sv:"Ett ben i taget och armar",en:"Single leg and arms",items:[["Split_Squat_with_Dumbbells","Dumbbell_Rear_Lunge","x_curtsy"],["Push-Up_Wide","Pushups"],["Reverse_Flyes","x_wallangel"],["Kettlebell_One-Legged_Deadlift","Single_Leg_Glute_Bridge"],["Dumbbell_Bicep_Curl","Hammer_Curls"],["Standing_Dumbbell_Triceps_Extension","Bench_Dips"],["Side_Bridge"]]}
+ ],
+ theme:{c:["#059669","#0d9488","#0e7490","#155e75"],pc:"#0f766e",pcl:"#34d399",dk:"#047857",blob:["#6ee7b7","#67e8f9"],
+  days:{A:["#10b981","#047857"],B:["#14b8a6","#0f766e"],C:["#06b6d4","#0e7490"]}}},
+
+over:{sv:"Stark överkropp",en:"Strong upper body",
+ tag:{sv:"Hantlar · axlar · bröst · rygg · armar",en:"Dumbbells · shoulders · chest · back · arms"},
+ intro:{sv:"Starkare axlar, bröst, rygg och armar med bara hantlar och golvet. Tre pass med olika fokus som du roterar mellan.",
+  en:"Stronger shoulders, chest, back and arms with just dumbbells and the floor. Three workouts with different focus that you rotate between."},
+ tips:{sv:["Kör A, B och C i tur och ordning, två eller tre pass i veckan. Lägg gärna till ett benpass från Stark grund.","3 set på 8–12 reps passar de flesta övningar. Lyft och sänk lugnt, utan att rycka.","Ryggen behöver lika mycket träning som bröstet. Det ger bättre hållning och skonar axlarna.","Känns axlarna stela? Värm upp med armcirklar, eller kör ett pass från Rörlig kropp först."],
+  en:["Do A, B and C in turn, two or three workouts a week. Add a leg workout from Strong foundation if you like.","3 sets of 8–12 reps suits most exercises. Lift and lower calmly, without jerking.","Your back needs as much work as your chest. It improves posture and protects your shoulders.","Stiff shoulders? Warm up with arm circles, or do a Flexible body workout first."]},
+ days:[
+  {k:"A",sv:"Bröst och axlar",en:"Chest and shoulders",items:[["Pushups","Incline_Push-Up"],["Dumbbell_Shoulder_Press","Arnold_Dumbbell_Press"],["Dumbbell_Flyes","Push-Up_Wide"],["Side_Lateral_Raise"],["Close-Grip_Dumbbell_Press","Push-Ups_-_Close_Triceps_Position"],["Push_Up_to_Side_Plank","Plank"]]},
+  {k:"B",sv:"Rygg och biceps",en:"Back and biceps",items:[["One-Arm_Dumbbell_Row","Superman"],["Bent_Over_Two-Dumbbell_Row"],["Bent-Arm_Dumbbell_Pullover"],["Reverse_Flyes","x_wallangel"],["Dumbbell_Bicep_Curl"],["Hammer_Curls"],["Dumbbell_Shrug"]]},
+  {k:"C",sv:"Axlar och triceps",en:"Shoulders and triceps",items:[["Arnold_Dumbbell_Press","Dumbbell_Shoulder_Press","Pushups"],["Front_Dumbbell_Raise"],["Standing_Dumbbell_Upright_Row"],["External_Rotation"],["Tricep_Dumbbell_Kickback","Bench_Dips"],["Standing_Dumbbell_Triceps_Extension","Push-Ups_-_Close_Triceps_Position"],["Zottman_Curl","Concentration_Curls"]]}
+ ],
+ theme:{c:["#0284c7","#2563eb","#4338ca","#312e81"],pc:"#2563eb",pcl:"#60a5fa",dk:"#1d4ed8",blob:["#93c5fd","#a5b4fc"],
+  days:{A:["#0ea5e9","#1d4ed8"],B:["#6366f1","#312e81"],C:["#3b82f6","#4338ca"]}}},
+
+rorlig:{sv:"Rörlig kropp",en:"Flexible body",
+ tag:{sv:"Rörlighet · smidighet · stretch",en:"Mobility · flexibility · stretching"},
+ intro:{sv:"Lugna pass som gör höfter, rygg och axlar smidigare. Passar på vilodagar, efter ett styrkepass eller när kroppen känns stel. Ingen utrustning behövs.",
+  en:"Calm workouts that loosen up hips, back and shoulders. Good on rest days, after a strength workout or when your body feels stiff. No equipment needed."},
+ tips:{sv:["Håll varje stretch i 30–45 sekunder och andas lugnt. Timern i passet hjälper dig.","Det ska kännas som en tydlig dragning, aldrig smärta. Backa lite om det gör ont.","Kör gärna ett pass varje dag. Kort och ofta ger mer än långt och sällan.","Rörliga övningar som höftcirklar passar bra som uppvärmning före ett styrkepass."],
+  en:["Hold each stretch for 30–45 seconds and breathe calmly. The workout timer helps you.","It should feel like a clear stretch, never pain. Ease off a little if it hurts.","Feel free to do a workout every day. Short and often beats long and rare.","Moving exercises like hip circles work well as a warm-up before strength training."]},
+ days:[
+  {k:"A",sv:"Höfter och ben",en:"Hips and legs",items:[["Standing_Hip_Circles"],["Worlds_Greatest_Stretch"],["Kneeling_Hip_Flexor","Standing_Hip_Flexors"],["Runners_Stretch","Hamstring_Stretch"],["Side_Lying_Groin_Stretch","Adductor_Groin"],["Ankle_On_The_Knee"],["Calf_Stretch_Hands_Against_Wall"]]},
+  {k:"B",sv:"Rygg och axlar",en:"Back and shoulders",items:[["Cat_Stretch"],["x_wallangel"],["Spinal_Stretch"],["Upper_Back_Stretch","Middle_Back_Stretch"],["Chest_And_Front_Of_Shoulder_Stretch"],["Shoulder_Circles","Arm_Circles"],["Childs_Pose"]]},
+  {k:"C",sv:"Hela kroppen",en:"Whole body",items:[["Inchworm"],["Sit_Squats"],["Dynamic_Chest_Stretch"],["Standing_Lateral_Stretch"],["90_90_Hamstring","Seated_Floor_Hamstring_Stretch"],["On_Your_Side_Quad_Stretch","Quad_Stretch"],["x_neckroll","Side_Neck_Stretch"]]}
+ ],
+ theme:{c:["#9333ea","#7c3aed","#6d28d9","#4c1d95"],pc:"#7c3aed",pcl:"#c084fc",dk:"#6d28d9",blob:["#e9d5ff","#f0abfc"],
+  days:{A:["#c084fc","#7e22ce"],B:["#a78bfa","#5b21b6"],C:["#e879f9","#7c3aed"]}}},
+
+puls:{sv:"Puls hemma",en:"Cardio at home",
+ tag:{sv:"Kondition · intervaller · utan utrustning",en:"Cardio · intervals · no equipment"},
+ intro:{sv:"Korta intervallpass som får upp pulsen hemma i vardagsrummet. Inga redskap, lite golvyta och timern räcker. Orkar du mer kan du köra listan en gång till.",
+  en:"Short interval workouts that get your heart rate up at home. No gear, a bit of floor space and the timer is all you need. If you have more in you, go through the list again."},
+ tips:{sv:["Jobba 30–40 sekunder per övning och vila 20–30 sekunder emellan. Använd timern och vilaknappen.","Värm upp några minuter först, till exempel med jumping jacks i lugnt tempo.","Hopp kan bytas mot steg: kliv ut åt sidan i stället för att hoppa, och gör knäböj utan hopp.","Du ska bli andfådd men kunna säga några ord. Bygg upp tiden innan du ökar tempot."],
+  en:["Work 30–40 seconds per exercise and rest 20–30 seconds in between. Use the timer and the rest button.","Warm up for a few minutes first, for example with easy jumping jacks.","Jumps can be swapped for steps: step out to the side instead of jumping, and squat without the jump.","You should get out of breath but still manage a few words. Build up the time before you add speed."]},
+ days:[
+  {k:"A",sv:"Kom igång",en:"Get going",items:[["x_jacks"],["Bodyweight_Squat"],["Mountain_Climbers"],["Fast_Skipping"],["Pushups","Incline_Push-Up"],["Star_Jump"]]},
+  {k:"B",sv:"Hopp och styrka",en:"Jumps and strength",items:[["x_burpee"],["Split_Jump","Bodyweight_Walking_Lunge"],["Single_Leg_Butt_Kick"],["Mountain_Climbers"],["Freehand_Jump_Squat","Bodyweight_Squat"],["Plank"]]},
+  {k:"C",sv:"Hela kroppen",en:"Whole body",items:[["Knee_Tuck_Jump","Star_Jump"],["x_jacks"],["Bodyweight_Walking_Lunge"],["Spider_Crawl"],["Fast_Skipping","Star_Jump"],["Flutter_Kicks"]]}
+ ],
+ theme:{c:["#ea580c","#dc2626","#be123c","#9f1239"],pc:"#dc2626",pcl:"#fb923c",dk:"#c2410c",blob:["#fde68a","#fda4af"],
+  days:{A:["#f97316","#c2410c"],B:["#f97316","#dc2626"],C:["#fb7185","#be123c"]}}},
+
+yoga:{sv:"Yoga för alla",en:"Yoga for everyone",
+ tag:{sv:"Yoga · andning · balans · rörlighet",en:"Yoga · breathing · balance · mobility"},
+ intro:{sv:"Tre lugna yogapass: ett för morgonen, ett som gör dig stark och stadig och ett för kvällen. Du håller varje ställning några andetag och rör dig i din egen takt.",
+  en:"Three calm yoga workouts: one for the morning, one that makes you strong and steady, and one for the evening. You hold each pose for a few breaths and move at your own pace."},
+ tips:{sv:["Håll varje ställning i 5–8 lugna andetag, ungefär 30 sekunder. Gör båda sidorna där det behövs.","Andas in och ut genom näsan. Blir andningen stressad, gå lite ur ställningen.","Kör A på morgonen, B när du vill bli stark och stadig och C på kvällen för att varva ner.","Har du ingen yogamatta får du andra övningar i stället för de på golvet. Bocka i Yogamatta under Utrustning när du har en."],
+  en:["Hold each pose for 5–8 calm breaths, about 30 seconds. Do both sides where needed.","Breathe in and out through your nose. If your breathing gets stressed, ease out of the pose a little.","Do A in the morning, B when you want to feel strong and steady, and C in the evening to wind down.","No yoga mat? You get other exercises instead of the floor poses. Tick Yoga mat under Equipment when you have one."]},
+ days:[
+  {k:"A",sv:"Morgonyoga",en:"Morning yoga",items:[["Cat_Stretch"],["x_downdog","Inchworm"],["x_lowlunge","Kneeling_Hip_Flexor"],["x_warrior1"],["x_fold"],["Childs_Pose"]]},
+  {k:"B",sv:"Stark och stadig",en:"Strong and steady",items:[["x_chair"],["x_warrior2"],["x_triangle"],["x_tree"],["x_boat","Dead_Bug"],["x_cobra","Superman"],["Childs_Pose"]]},
+  {k:"C",sv:"Kvällsyoga",en:"Evening yoga",items:[["Cat_Stretch"],["x_butterfly","Adductor_Groin"],["x_pigeon","Ankle_On_The_Knee"],["x_happybaby","Hug_Knees_To_Chest"],["x_twist","Knee_Across_The_Body"],["Childs_Pose"]]}
+ ],
+ theme:{c:["#d97706","#db2777","#9333ea","#6d28d9"],pc:"#9333ea",pcl:"#d8b4fe",dk:"#7e22ce",blob:["#fde68a","#f9a8d4"],
+  days:{A:["#fb923c","#db2777"],B:["#f472b6","#9333ea"],C:["#a78bfa","#6d28d9"]}}}
+};
 
 // Övningar som är statiska (hållas still) och får 30 s på timern.
 const HOLD=new Set(["Stomach_Vacuum","Plank","Side_Bridge","x_wallsit","x_singleleg","Downward_Facing_Balance"]);
 
 // Sökord: extra ord som gör att en övning hittas, per språk.
-const EQSYN={sv:{dumbbells:"hantel hantlar vikt vikter",kettlebell:"kettlebell",band:"gummiband motståndsband",miniband:"miniband gummiband",pullup:"pull-up chins stång räcke",bench:"bänk",rope:"hopprep",roller:"foam roller rulle massage",chair:"stol pall",ball:"boll pilatesboll gymboll"},
- en:{dumbbells:"dumbbell weights",kettlebell:"kettlebell",band:"band resistance",miniband:"mini band",pullup:"pull-up chin-up bar",bench:"bench",rope:"jump rope",roller:"foam roller massage",chair:"chair step",ball:"exercise ball swiss"}};
-const TYSYN={sv:{strength:"styrka",mobility:"rörlighet stretch stretcha smidighet yoga",balance:"balans",cardio:"kondition kondis puls flås"},
- en:{strength:"strength",mobility:"mobility stretch stretching flexibility yoga",balance:"balance",cardio:"cardio conditioning"}};
+const EQSYN={sv:{dumbbells:"hantel hantlar vikt vikter",kettlebell:"kettlebell",band:"gummiband motståndsband",miniband:"miniband gummiband",pullup:"pull-up chins stång räcke",bench:"bänk",rope:"hopprep",roller:"foam roller rulle massage",chair:"stol pall",ball:"boll pilatesboll gymboll",mat:"yogamatta matta träningsmatta"},
+ en:{dumbbells:"dumbbell weights",kettlebell:"kettlebell",band:"band resistance",miniband:"mini band",pullup:"pull-up chin-up bar",bench:"bench",rope:"jump rope",roller:"foam roller massage",chair:"chair step",ball:"exercise ball swiss",mat:"yoga mat exercise mat"}};
+const TYSYN={sv:{strength:"styrka",mobility:"rörlighet stretch stretcha smidighet",balance:"balans",cardio:"kondition kondis puls flås",yoga:"yoga yogaställning asana"},
+ en:{strength:"strength",mobility:"mobility stretch stretching flexibility",balance:"balance",cardio:"cardio conditioning",yoga:"yoga pose asana"}};
 const MSYN={sv:{biceps:"arm armar",triceps:"arm armar",forearms:"arm armar grepp",quads:"ben lår",hamstrings:"ben lår",calves:"ben",adductors:"ben lår",glutes:"rumpa rumpan skinkor",abs:"mage magen bål",obliques:"mage magen bål midja",lowerback:"rygg",upperback:"rygg",traps:"rygg nacke axlar",shoulders:"axel axlar",chest:"bröst bröstet",neck:"nacke hals",hips:"höft höfter"},
  en:{biceps:"arm arms",triceps:"arm arms",forearms:"arm arms grip",quads:"legs leg thigh",hamstrings:"legs leg thigh",calves:"legs leg",adductors:"legs leg thigh",glutes:"butt glute",abs:"core stomach",obliques:"core waist",lowerback:"back",upperback:"back",traps:"back neck",shoulders:"shoulder",chest:"chest",neck:"neck",hips:"hip"}};

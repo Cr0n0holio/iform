@@ -9,6 +9,8 @@ const IC={
  mobility:'<circle cx="12" cy="4.8" r="2"/><path d="M12 8v5.5M6 11l6 2.5 6-2.5M4 19.5c2.5-2.2 5-3 8-3s5.5.8 8 3"/>',
  balance:'<circle cx="12" cy="4" r="1.9"/><path d="M12 6.6v7.4M12 14v7M12 14l5.6 1.6M5.5 9.6 12 8.6l6.5 1"/>',
  cardio:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/><path d="M7 12.6h2.4l1.5-2.4 2 4 1.5-1.6H17"/>',
+ yoga:'<circle cx="12" cy="4.6" r="2"/><path d="M12 7.8v5.6M12 9.4l-5 4.4M12 9.4l5 4.4M7 13.8l5 3.4 5-3.4M3.6 18.6c2.6-2 5.4-2.4 8.4-.9 3-1.5 5.8-1.1 8.4.9"/>',
+ mat:'<circle cx="6.5" cy="7" r="3.5"/><circle cx="6.5" cy="7" r="1.1"/><path d="M10 7h10.5v13.5H6.5v-10"/>',
  timer:'<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.8M9.5 2.5h5M18.4 6.6l1.3-1.3"/>',
  plus:'<path d="M12 5v14M5 12h14"/>',
  minus:'<path d="M5 12h14"/>',
@@ -43,4 +45,4 @@ const IC={
  ball:'<circle cx="12" cy="12" r="8.5"/><path d="M8 8.2a5.5 5.5 0 0 1 3.5-2"/>'
 };
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
-const ICON={strength:ic("strength"),mobility:ic("mobility"),balance:ic("balance"),cardio:ic("cardio")};
+const ICON={strength:ic("strength"),mobility:ic("mobility"),balance:ic("balance"),cardio:ic("cardio"),yoga:ic("yoga")};

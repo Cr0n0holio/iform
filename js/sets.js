@@ -7,7 +7,7 @@
 
 const KG_EQ=/dumbbells|kettlebell/;                       // bara vikter man kan ange i kg
 const usesKg=e=>S.showKg&&e.eq.some(r=>KG_EQ.test(r));
-const defUnit=e=>HOLD.has(e.id)||e.type==="mobility"?"sec":"reps";
+const defUnit=e=>HOLD.has(e.id)||e.type==="mobility"||e.type==="yoga"?"sec":"reps";
 const unitOf=(sets,e)=>sets&&sets.length?(sets[0].sec!=null?"sec":"reps"):defUnit(e);
 const num=n=>S.lang==="sv"?String(n).replace(".",","):String(n);
 const copySets=s=>(s||[]).map(x=>({...x}));
