@@ -73,6 +73,17 @@ const T={
   chartKg:"Tyngsta vikt varje gång",chartReps:"Flest reps i ett set varje gång",chartSec:"Längsta tid varje gång",
   logSettings:"Loggning",showKg:"Visa fält för vikt (kg)",
   showKgSub:"Stäng av om du bara vill logga reps. Vikten syns då inte någonstans i appen, men det du redan har skrivit finns kvar.",
+  // Vad ska jag träna idag?
+  restMode:"Senast tränat",restR0:"Vila · idag eller igår",restR1:"Redo · 2–3 dagar",restR2:"Dags igen · 4 dagar eller mer",
+  restHint:"Färgerna räknas från övningarna du har loggat.",restEmpty:"Du har inte loggat något än, så allt är redo att tränas.",
+  ago:d=>d==null?"Inte tränad än":d===0?"Tränad idag":d===1?"Tränad igår":`Tränad för ${d} dagar sedan`,
+  todayLbl:"Dagens förslag",todayOther:"Ge mig ett annat",todayStart:"Starta passet",
+  todayRest:d=>d===Infinity?"Inte tränat än":`Har vilat ${d} dagar`,todayFirst:"Ett bra första pass",
+  todayCalm:"Lugn dag: rörlighet",todayCalmSub:"Det mesta har tränats de senaste dagarna",todayProg:"Nästa pass i ditt program",
+  statTitle:"Din träning",streakLbl:n=>n===1?"vecka i rad":"veckor i rad",monthLbl:m=>`pass i ${m}`,
+  topAreas:"Mest tränat senaste 4 veckorna",nLogged:n=>`${n} ${n===1?"övning":"övningar"}`,
+  goalOff:"Av",goalSet:"Sätt ett veckomål",goalN:n=>`Veckomål: ${n} dagar`,
+  goalProg:(a,g)=>`${Math.min(a,g)} av ${g} dagar klara`,goalDone:"Veckomålet är klart!",goalDays:n=>`${n} dagar`,
   // Timer
   timer:"Timer",timerHint:"Räkna ner när du håller, stretchar eller vilar.",startN:n=>`Starta ${n} s`,
   restN:n=>`Vila ${n} s`,rest:"Vila",tmDone:"Klart!",pause:"Pausa",play:"Starta",reset:"Börja om"
@@ -149,6 +160,17 @@ const T={
   chartKg:"Heaviest weight each time",chartReps:"Most reps in one set each time",chartSec:"Longest time each time",
   logSettings:"Logging",showKg:"Show weight fields (kg)",
   showKgSub:"Turn off to log reps only. Weight is then hidden everywhere in the app, but what you already entered is kept.",
+  // What should I train today?
+  restMode:"Last trained",restR0:"Rest · today or yesterday",restR1:"Ready · 2–3 days",restR2:"Time again · 4 days or more",
+  restHint:"Colours are based on the exercises you have logged.",restEmpty:"You haven't logged anything yet, so everything is ready to train.",
+  ago:d=>d==null?"Not trained yet":d===0?"Trained today":d===1?"Trained yesterday":`Trained ${d} days ago`,
+  todayLbl:"Today's suggestion",todayOther:"Give me another",todayStart:"Start workout",
+  todayRest:d=>d===Infinity?"Not trained yet":`Rested ${d} days`,todayFirst:"A good first workout",
+  todayCalm:"Easy day: mobility",todayCalmSub:"Most of it was trained in the last few days",todayProg:"Next workout in your program",
+  statTitle:"Your training",streakLbl:n=>n===1?"week in a row":"weeks in a row",monthLbl:m=>`workouts in ${m}`,
+  topAreas:"Most trained, last 4 weeks",nLogged:n=>`${n} ${n===1?"exercise":"exercises"}`,
+  goalOff:"Off",goalSet:"Set a weekly goal",goalN:n=>`Weekly goal: ${n} days`,
+  goalProg:(a,g)=>`${Math.min(a,g)} of ${g} days done`,goalDone:"Weekly goal reached!",goalDays:n=>`${n} days`,
   // Timer
   timer:"Timer",timerHint:"Count down while you hold, stretch or rest.",startN:n=>`Start ${n} s`,
   restN:n=>`Rest ${n} s`,rest:"Rest",tmDone:"Done!",pause:"Pause",play:"Start",reset:"Restart"
@@ -177,6 +199,15 @@ const EQUIP = {
 
 // Snabbval på Hem: [muskel, sida av kroppen, egen etikett].
 const AREAS=[["chest","front"],["upperback","back"],["shoulders","front"],["biceps","front","armsLbl"],["abs","front"],["quads","front","legsLbl"],["glutes","back"],["lowerback","back"]];
+
+// Muskelgrupper för dagens förslag och statistiken i Historik.
+const GROUPS=[
+ {id:"legs",sv:"Ben och säte",en:"Legs and glutes",m:["quads","glutes","hamstrings","hips","adductors","calves"]},
+ {id:"back",sv:"Rygg",en:"Back",m:["upperback","lowerback","traps"]},
+ {id:"chest",sv:"Bröst och axlar",en:"Chest and shoulders",m:["chest","shoulders"]},
+ {id:"arms",sv:"Armar",en:"Arms",m:["biceps","triceps","forearms"]},
+ {id:"core",sv:"Mage och bål",en:"Core",m:["abs","obliques"]}
+];
 
 // Färdiga pass på fliken Pass.
 const BUILTIN=[

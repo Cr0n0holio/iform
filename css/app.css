@@ -350,3 +350,48 @@ nav button.on span{background:var(--soft)}
 .confetti i{position:absolute;top:-24px;width:9px;height:15px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.05);animation:fall linear forwards}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
 @media (prefers-reduced-motion:reduce){.pcard,.phero,.pcta,.spark,.blob,.shine,.pweek i.on{animation:none!important}.spark{opacity:.7}}
+
+/* ---------- Vad ska jag träna idag? ---------- */
+/* Senast tränat på kroppskartan: vila, redo, dags igen (färgerna kontrollerade för färgblindhet) */
+:root{--r0:#fb7185;--r1:#f59e0b;--r2:#0d9488}
+@media (prefers-color-scheme:dark){:root{--r0:#e11d48;--r1:#d97706;--r2:#0d9488}}
+svg.body .m.r0{fill:var(--r0)}svg.body .m.r1{fill:var(--r1)}svg.body .m.r2{fill:var(--r2)}
+svg.body.rest .m:hover{fill-opacity:.85}
+svg.body.rest .m.sel{stroke:var(--ink);stroke-width:2.6;animation:none}
+svg.body.rest .m.sel.r0{fill:var(--r0)}svg.body.rest .m.sel.r1{fill:var(--r1)}svg.body.rest .m.sel.r2{fill:var(--r2)}
+.restbtn{margin-left:auto}
+.restbtn .i{width:17px;height:17px}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:10px 0 2px;font-size:13px;font-weight:600}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px}
+.legend i.r0{background:var(--r0)}.legend i.r1{background:var(--r1)}.legend i.r2{background:var(--r2)}
+/* Dagens förslag */
+.card.today{display:flex;flex-direction:column;gap:3px;margin-top:4px}
+.card.today.prog{border:3px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--pg) border-box}
+.tdhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+.tdlbl{display:inline-flex;align-items:center;gap:6px;color:var(--softink);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.tdlbl .i{width:16px;height:16px}
+.tdhead .linkbtn{display:inline-flex;align-items:center;gap:4px;min-height:36px}
+.tdhead .linkbtn .i{width:16px;height:16px}
+.tdtitle{font-size:21px;line-height:1.2}
+.card.today .thumbs{margin:10px 0 4px}
+.card.today .btn{margin-top:8px}
+.card.today.prog .btn{background:var(--pg)}
+/* Statistik i Historik */
+.stats .stnum{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stnum span{display:flex;flex-direction:column;padding:12px 14px;border-radius:14px;background:var(--soft);color:var(--softink);font-size:14px;font-weight:600}
+.stnum b{font-size:30px;line-height:1.1;color:var(--ink)}
+.sthead{margin:14px 0 6px;font-size:14px;font-weight:700}
+.stbar{display:grid;grid-template-columns:110px 1fr auto;align-items:center;gap:10px;margin:7px 0;font-size:14px}
+.stbar i{height:12px;border-radius:6px;background:var(--bg);overflow:hidden}
+.stbar em{display:block;height:100%;border-radius:6px;background:var(--accent2)}
+.stbar small{color:var(--muted);font-size:13px}
+/* Veckomål */
+.goalbtn{display:inline-flex;align-items:center;gap:6px;margin-top:8px;text-align:left}
+.goalbtn .i{width:16px;height:16px}
+.goal{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 10px;margin-top:12px;font-size:14px;font-weight:600}
+.goal .gbar{grid-column:1/-1;height:10px;border-radius:5px;background:var(--bg);overflow:hidden}
+.goal .gbar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#2dd4bf,#0f766e)}
+.goal.done span{display:inline-flex;align-items:center;gap:6px;color:var(--softink)}
+.goal.done .i{width:16px;height:16px}
+.goalchips{margin-top:10px}

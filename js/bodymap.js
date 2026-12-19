@@ -33,13 +33,14 @@ const BODY={
  }
 };
 
-function bodySvg(side){
+// lv: muskel -> 0, 1 eller 2 för läget "Senast tränat" (färgas med klasserna r0, r1, r2).
+function bodySvg(side,lv){
  const B=BODY[side];
  // Osynliga, större tryckytor under musklerna så att små muskler är lätta att träffa.
  const hits=B.m.map(([id,d])=>`<path class="hit" data-m="${id}" d="${d}"/>`).join("");
- const half=B.m.map(([id,d])=>`<path class="m${S.muscle===id?" sel":""}" data-m="${id}" d="${d}"><title>${nm(MUSCLES[id])}</title></path>`).join("");
+ const half=B.m.map(([id,d])=>`<path class="m${lv?" r"+lv[id]:""}${S.muscle===id?" sel":""}" data-m="${id}" d="${d}"><title>${nm(MUSCLES[id])}</title></path>`).join("");
  const det=`<path class="d" d="${B.d}"/>`;
  const both=s=>`<g>${s}</g><g transform="matrix(-1 0 0 1 200 0)">${s}</g>`;
- return `<svg class="body" viewBox="20 0 160 392" role="img" aria-label="${t(side)}">${both(`<path class="sil" d="${SIL}"/>`)}${both(hits)}${both(half+det)}</svg>`;
+ return `<svg class="body${lv?" rest":""}" viewBox="20 0 160 392" role="img" aria-label="${t(side)}">${both(`<path class="sil" d="${SIL}"/>`)}${both(hits)}${both(half+det)}</svg>`;
 }
 function bodyMini(){return `<svg viewBox="20 0 160 392" width="34" height="70" aria-hidden="true"><g fill="#fff"><path d="${SIL}"/><path transform="matrix(-1 0 0 1 200 0)" d="${SIL}"/></g></svg>`}
