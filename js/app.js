@@ -1,5 +1,5 @@
-// iForm: logik och vyer. Texter och data finns i content.js, ikoner i icons.js
-// och kroppskartan i bodymap.js.
+// iForm: logik och vyer. Texter och data finns i content.js, ikoner i icons.js,
+// kroppskartan i bodymap.js och set, reps och vikt i sets.js.
 const EX=(window.EXERCISES||[]);
 const TORD={strength:0,mobility:1,balance:2,cardio:3};
 
@@ -9,7 +9,8 @@ const store={
  set:(k,v)=>localStorage.setItem("iform."+k,JSON.stringify(v))
 };
 let S={lang:store.get("lang","sv"),equip:store.get("equip",["dumbbells"]),favs:store.get("favs",[]),log:store.get("log",[]),
- wo:store.get("wo",null),tpls:store.get("tpls",[]),focus:store.get("focus",null),prog:"fem",arm:null,
+ wo:store.get("wo",null),tpls:store.get("tpls",[]),focus:store.get("focus",null),showKg:store.get("showKg",true),prog:"fem",arm:null,
+ dsets:[],dnote:"",esets:[],enote:"",
  edit:null,tab:"home",side:"front",muscle:null,type:"all",lvl:"all",showAll:false,q:"",ex:null};
 
 const t=k=>T[S.lang][k];
@@ -33,7 +34,7 @@ const fmtTime=ms=>ms?new Date(ms).toLocaleTimeString(locale(),{hour:"2-digit",mi
 const lastLog=id=>{for(let i=S.log.length-1;i>=0;i--) if(S.log[i].exerciseId===id) return S.log[i]; return null};
 function toast(m,ms){const el=$("toast");el.textContent=m;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),ms||1400)}
 // ---------- Säkerhetskopia ----------
-function backupData(){const d={};["lang","equip","favs","log","tpls","wo","focus"].forEach(k=>{const v=store.get(k,null);if(v!==null)d[k]=v});return {app:"iform",version:1,exportedAt:new Date().toISOString(),data:d}}
+function backupData(){const d={};["lang","equip","favs","log","tpls","wo","focus","showKg"].forEach(k=>{const v=store.get(k,null);if(v!==null)d[k]=v});return {app:"iform",version:2,exportedAt:new Date().toISOString(),data:d}}
 function saveBackup(){
  const name=`iform-backup-${today()}.json`,txt=JSON.stringify(backupData());
  const done=()=>{store.set("lastBackup",Date.now());toast(t("bkSaved"));render()};
@@ -51,7 +52,7 @@ function loadBackup(txt){
  const tids=new Set(S.tpls.map(x=>x.id)),nt=(Array.isArray(d.tpls)?d.tpls:[]).filter(x=>x&&x.id&&Array.isArray(x.items)&&!tids.has(x.id));
  if(nt.length){S.tpls=S.tpls.concat(nt);store.set("tpls",S.tpls)}
  if(Array.isArray(d.favs)){S.favs=[...new Set(S.favs.concat(d.favs))];store.set("favs",S.favs)}
- if(fresh){if(Array.isArray(d.equip)){S.equip=d.equip;store.set("equip",S.equip)}if(d.lang==="sv"||d.lang==="en"){S.lang=d.lang;store.set("lang",S.lang)}if(d.focus!==undefined){S.focus=d.focus;store.set("focus",S.focus)}}
+ if(fresh){if(Array.isArray(d.equip)){S.equip=d.equip;store.set("equip",S.equip)}if(d.lang==="sv"||d.lang==="en"){S.lang=d.lang;store.set("lang",S.lang)}if(d.focus!==undefined){S.focus=d.focus;store.set("focus",S.focus)}if(typeof d.showKg==="boolean"){S.showKg=d.showKg;store.set("showKg",S.showKg)}}
  S.tab="hist";S.ex=null;render();window.scrollTo(0,0);
  toast(nl.length||nt.length?t("bkLoaded")(nl.length,nt.length):t("bkNothing"),3000);
 }
@@ -108,8 +109,9 @@ function confetti(n){
 }
 const saveWo=()=>store.set("wo",S.wo);
 const newWo=(name,items,tplId,prog)=>({id:"w"+Date.now().toString(36),name:name||t("woDefName")(shortDay()),startedAt:Date.now(),tplId:tplId||null,prog:prog||null,items});
-// En loggpost. Fälten för set, reps, vikt och tid finns redan men fylls inte i än.
-const logEntry=(id,exerciseId,at,note,extra)=>({id,exerciseId,date:today(),at,note,...extra,sets:null,reps:null,weightKg:null,durationSec:null});
+// En loggpost. "sets" är en lista set (se sets.js) eller null om inget fylldes i.
+// Äldre poster har också de tomma fälten reps, weightKg och durationSec.
+const logEntry=(id,exerciseId,at,note,extra)=>({id,exerciseId,date:today(),at,note,sets:null,...extra});
 const shortDay=()=>new Date().toLocaleDateString(locale(),{day:"numeric",month:"short"});
 function startWo(name,ids,tplId,prog){
  if(S.wo&&S.wo.items.length){toast(t("woBusy"));S.tab="pass";S.ex=null;return false}
@@ -124,10 +126,12 @@ function addToWo(id){
 function finishWo(){
  const done=S.wo.items.filter(i=>i.done);
  if(!done.length){toast(t("woNeedDone"));return false}
- const now=Date.now();
- done.forEach((i,k)=>S.log.push(logEntry((now+k).toString(36),i.id,now,i.note.trim(),{workoutId:S.wo.id,workoutName:S.wo.name,...(S.wo.prog?{workoutProg:S.wo.prog}:{})})));
+ const now=Date.now(),pbs=done.filter(i=>{const c=cleanSets(i.sets);return c&&isPB(i.id,c)}).length;
+ done.forEach((i,k)=>S.log.push(logEntry((now+k).toString(36),i.id,now,i.note.trim(),{sets:cleanSets(i.sets),workoutId:S.wo.id,workoutName:S.wo.name,...(S.wo.prog?{workoutProg:S.wo.prog}:{})})));
  const pr=S.wo.prog;store.set("log",S.log);S.wo=null;saveWo();window.scrollTo(0,0);
- if(pr){S.prog=pr.split(":")[0];S.tab="prog";toast(t("progDone"));setTimeout(()=>confetti(),60)}else{toast(t("woFinished"));S.tab="hist"}
+ const msg=(pr?t("progDone"):t("woFinished"))+(pbs?" "+t("pbNewN")(pbs):"");
+ if(pr){S.prog=pr.split(":")[0];S.tab="prog"}else S.tab="hist";
+ toast(msg,pbs?3000:1400);if(pr||pbs)setTimeout(()=>confetti(pr?90:60),60);
  return true;
 }
 function saveTpl(){
@@ -170,7 +174,7 @@ function viewPass(){
   <div class="worow"><button class="check" data-wodone="${k}" aria-label="${t("done")}">${it.done?ic("check"):""}</button>
    <span class="woex" data-ex="${e.id}">${thumb(e)}<span><b>${esc(nm(e))}</b><br><span class="howlink">${t("howTo")} ${ic("chev")}</span></span></span></div>
   <textarea rows="1" class="wonote" data-wonote="${k}" placeholder="${t("woNotePh")}">${esc(it.note)}</textarea>
-  <div class="row woctl">${TIMERBTN(e)}<button class="chip" data-woup="${k}" ${k===0?"disabled":""} aria-label="${t("moveUp")}">${ic("up")}</button><button class="chip" data-wodown="${k}" ${k===W.items.length-1?"disabled":""} aria-label="${t("moveDown")}">${ic("down")}</button><button class="chip" data-worm="${k}">${t("remove")}</button></div></div>`}).join("");
+  ${setRows("wo:"+k)}<div class="row setctl">${setChips("wo:"+k,e.id)}</div><div class="row woctl">${TIMERBTN(e)}<button class="chip" data-woup="${k}" ${k===0?"disabled":""} aria-label="${t("moveUp")}">${ic("up")}</button><button class="chip" data-wodown="${k}" ${k===W.items.length-1?"disabled":""} aria-label="${t("moveDown")}">${ic("down")}</button><button class="chip" data-worm="${k}">${t("remove")}</button></div></div>`}).join("");
  h+=`<button class="btn ghost" data-tab="body">${ic("plus")} ${t("woAdd")}</button>
   ${W.items.length?`<button class="btn ghost" data-wosavetpl>${ic("star")} ${t("woSaveTpl")}</button>`:""}
   <button class="btn" data-wofinish>${ic("check")} ${t("woFinish")}</button>
@@ -270,7 +274,9 @@ function viewSearch(){
 }
 function viewEquip(){
  return `<h2>${t("equipment")}</h2><p class="muted">${t("equipIntro")}</p><div class="card">
- ${Object.entries(EQUIP).map(([k,v])=>`<label class="eq"><span>${ic(v.icon)} ${nm(v)}</span><input type="checkbox" data-eq="${k}" ${S.equip.includes(k)?"checked":""}></label>`).join("")}</div>`;
+ ${Object.entries(EQUIP).map(([k,v])=>`<label class="eq"><span>${ic(v.icon)} ${nm(v)}</span><input type="checkbox" data-eq="${k}" ${S.equip.includes(k)?"checked":""}></label>`).join("")}</div>
+ <h2 class="sec">${t("logSettings")}</h2><div class="card"><label class="eq"><span>${ic("strength")} ${t("showKg")}</span><input type="checkbox" data-showkg ${S.showKg?"checked":""}></label>
+ <p class="muted small" style="margin:8px 0 0">${t("showKgSub")}</p></div>`;
 }
 function viewHist(){
  let h="";
@@ -284,11 +290,12 @@ function viewHist(){
   ${ls.map((l,k)=>{const e=exById(l.exerciseId);if(!e)return "";
    const head=(l.workoutId&&(k===0||ls[k-1].workoutId!==l.workoutId))?`<div class="wohist"><span>${ic("pass")} <b>${esc(l.workoutName||t("pass"))}</b></span><button class="chip" data-rerun="${l.workoutId}">${ic("again")} ${t("woRerun")}</button></div>`:"";
    if(S.edit===l.id) return head+`<div class="entry"><div class="ename"><span class="eico">${ICON[e.type]}</span>${esc(nm(e))}</div>
-    <textarea id="editnote" rows="3" placeholder="${t("notePh")}">${esc(l.note)}</textarea>
+    <textarea id="editnote" rows="3" placeholder="${t("notePh")}">${esc(S.enote)}</textarea>
+    ${setRows("edit")}<div class="row setctl">${setAddChip("edit")}</div>
     <div class="row"><button class="chip on" data-savenote="${l.id}">${t("save")}</button><button class="chip" data-canceledit>${t("cancel")}</button><button class="chip danger" data-dellog="${l.id}">${t("del")}</button></div></div>`;
    return head+`<div class="entry${l.workoutId?" inwo":""}"><div class="erow"><span class="ename"><span class="eico">${ICON[e.type]}</span><span>${esc(nm(e))} <small class="muted">${fmtTime(l.at)}</small></span></span>
     <span class="row"><button class="chip" data-editlog="${l.id}">${t("edit")}</button><button class="chip" data-again="${e.id}">${t("again")}</button></span></div>
-    <div class="note${l.note?"":" muted"}">${l.note?esc(l.note):t("noNote")}</div></div>`}).join("")}</div>`;
+    ${l.sets&&l.sets.length?`<div class="setline">${fmtSets(l.sets)}</div>`:""}${l.note||!(l.sets&&l.sets.length)?`<div class="note${l.note?"":" muted"}">${l.note?esc(l.note):t("noNote")}</div>`:""}</div>`}).join("")}</div>`;
  }
  h+=`<h2 class="sec">${ic("save")} ${t("bkTitle")}</h2>`+backupCard(false);
  return h;
@@ -301,10 +308,11 @@ function viewEx(){
  <div class="card" style="margin-top:14px"><b>${t("steps")}</b><ol class="steps">${e.st[S.lang].map(s=>`<li>${s}</li>`).join("")}</ol></div>
  <div class="card tmcard"><b>${ic("timer")} ${t("timer")}</b><p class="muted small" style="margin:4px 0 10px">${t("timerHint")}</p>
   <div class="row"><button class="chip on" data-timer="${e.id}">${ic("play")} ${t("startN")(defSec(e))}</button><button class="chip" data-rest>${ic("rest")} ${t("restN")(60)}</button></div></div>
- ${(()=>{const L=lastLog(e.id);return `<div class="card logcard"><b>${t("logTitle")}</b>
-  ${L?`<p class="last"><span class="muted">${t("last")} ${fmtDay(L.date)}:</span> ${L.note?esc(L.note):`<span class="muted">${t("noNote")}</span>`}</p>`:""}
-  <textarea id="note" rows="3" placeholder="${t("notePh")}"></textarea>
-  ${L&&L.note?`<button class="chip" data-uselast="${e.id}">${ic("again")} ${t("useLast")}</button>`:""}
+ ${trendCard(e.id)}
+ ${(()=>{const L=lastLog(e.id),Ls=L&&L.sets&&L.sets.length?fmtSets(L.sets):"";return `<div class="card logcard"><b>${t("logTitle")}</b>
+  ${L?`<p class="last"><span class="muted">${t("last")} ${fmtDay(L.date)}:</span> ${Ls?`<b>${Ls}</b>${L.note?" · ":""}`:""}${L.note?esc(L.note):Ls?"":`<span class="muted">${t("noNote")}</span>`}</p>`:""}
+  <textarea id="note" rows="3" placeholder="${t("notePh")}">${esc(S.dnote)}</textarea>
+  ${setRows("ex")}<div class="row setctl">${setAddChip("ex")}${(L&&L.note)||lastSets(e.id)?`<button class="chip" data-uselast="${e.id}">${ic("again")} ${t("useLast")}</button>`:""}</div>
   <button class="btn" data-log="${e.id}">${ic("check")} ${t("saveLog")}</button></div>`})()}
  <button class="btn ghost" data-add="${e.id}">${S.wo&&S.wo.items.some(i=>i.id===e.id)?ic("check")+" "+t("woIn"):ic("plus")+" "+t("addToWo")}</button>
  <button class="btn ghost" data-fav="${e.id}">${fav?ic("starOn")+" "+t("unfav"):ic("star")+" "+t("fav")}</button>
@@ -345,7 +353,7 @@ function timerHtml(){
 // Varje knapp säger med ett data-attribut vad den gör, t.ex. data-add="Plank". Den första
 // nyckeln i tabellen som finns på knappen bestämmer. Svarar en åtgärd "stay" ritas sidan inte om.
 const goTab=tab=>{S.tab=tab;S.ex=null;window.scrollTo(0,0)};
-const openEx=id=>{S.ex=id;window.scrollTo(0,0)};
+const openEx=id=>{if(S.ex!==id){S.dsets=[];S.dnote=""}S.ex=id;window.scrollTo(0,0)};
 function moveWo(k,dir){const j=k+dir,it=S.wo.items;if(j<0||j>=it.length)return;[it[j],it[k]]=[it[k],it[j]];saveWo()}
 const TIMER_ACT={
  timer:v=>{const e=exById(v);openTimer(defSec(e),nm(e),false)},
@@ -385,16 +393,19 @@ const ACT={
  ex:v=>openEx(v),
  again:v=>openEx(v),
  backbtn:()=>{S.ex=null},
- uselast:v=>{const L=lastLog(v);if(L)$("note").value=L.note;return "stay"},
- log:v=>{const now=Date.now();S.log.push(logEntry(now.toString(36),v,now,($("note")?.value||"").trim()));store.set("log",S.log);toast(t("logged"))},
+ uselast:v=>{const L=lastLog(v),ls=lastSets(v);if(L&&L.note)S.dnote=L.note;if(ls)S.dsets=copySets(ls)},
+ log:v=>{const now=Date.now(),sets=cleanSets(S.dsets),pb=sets&&isPB(v,sets);
+  S.log.push(logEntry(now.toString(36),v,now,($("note")?.value||"").trim(),{sets}));store.set("log",S.log);S.dsets=[];S.dnote="";
+  toast(pb?t("pbNew"):t("logged"),pb?2500:1400);if(pb)setTimeout(()=>confetti(60),60)},
  tipdone:()=>store.set("tipDone",true),
  area:(v,el)=>{listVisible=false;S.muscle=v;S.side=el.dataset.areaside;S.type="all";goTab("body")},
  gotype:v=>{S.type=v;S.q="";goTab("search")},
- editlog:v=>{S.edit=v},
+ editlog:v=>{const l=S.log.find(x=>x.id===v);S.edit=v;S.esets=copySets(l&&l.sets);S.enote=l?l.note:""},
  canceledit:()=>{S.edit=null},
- savenote:v=>{const l=S.log.find(x=>x.id===v);if(l){l.note=($("editnote")?.value||"").trim();store.set("log",S.log);toast(t("saved"))}S.edit=null},
+ savenote:v=>{const l=S.log.find(x=>x.id===v);if(l){l.note=($("editnote")?.value||"").trim();l.sets=cleanSets(S.esets);store.set("log",S.log);toast(t("saved"))}S.edit=null},
  dellog:v=>{S.log=S.log.filter(x=>x.id!==v);store.set("log",S.log);S.edit=null;toast(t("deleted"))},
- fav:v=>{const i=S.favs.indexOf(v);i<0?(S.favs.push(v),toast(t("favd"))):S.favs.splice(i,1);store.set("favs",S.favs)}
+ fav:v=>{const i=S.favs.indexOf(v);i<0?(S.favs.push(v),toast(t("favd"))):S.favs.splice(i,1);store.set("favs",S.favs)},
+ ...SET_ACT
 };
 const ACT_KEYS=[...Object.keys(TIMER_ACT),"bksave","bkload",...Object.keys(ACT)];
 const ACT_SEL=ACT_KEYS.map(k=>`[data-${k}]`).join(",");
@@ -411,9 +422,13 @@ document.addEventListener("input",ev=>{
  const el=ev.target;
  if(el.dataset.wonote!==undefined&&S.wo){S.wo.items[+el.dataset.wonote].note=el.value;saveWo();el.style.height="auto";el.style.height=el.scrollHeight+"px"}
  else if(el.id==="woname"&&S.wo){S.wo.name=el.value;saveWo()}
+ else if(el.dataset.setin!==undefined) setInput(el);
+ else if(el.id==="note") S.dnote=el.value;
+ else if(el.id==="editnote") S.enote=el.value;
 });
 setInterval(()=>{const el=$("woel");if(el&&S.wo)el.textContent=t("woElapsed")(Math.max(0,Math.floor((Date.now()-S.wo.startedAt)/60000)))},15000);
 document.addEventListener("change",ev=>{
+ if(ev.target.dataset.showkg!==undefined){S.showKg=ev.target.checked;store.set("showKg",S.showKg);return}
  const k=ev.target.dataset.eq;if(!k)return;
  S.equip=ev.target.checked?[...S.equip,k]:S.equip.filter(x=>x!==k);store.set("equip",S.equip);
 });

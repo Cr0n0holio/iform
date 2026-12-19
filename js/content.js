@@ -27,8 +27,8 @@ const T={
   frames:"Bilden växlar mellan start- och slutläge.",noImg:"Bild saknas för den här övningen",
   credit:"Bilder: Free Exercise DB (fri att använda)",howTo:"Bild och steg",
   // Logga och favoriter
-  log:"Logga som gjord idag",logTitle:"Logga passet",notePh:"Skriv vad du gjorde, t.ex. 3 set × 12 med 8 kg",
-  saveLog:"Spara i loggen",logged:"Loggat!",last:"Senast",useLast:"Använd samma som förra",noNote:"Ingen anteckning",
+  log:"Logga som gjord idag",logTitle:"Logga passet",notePh:"Hur gick det? Skriv vad du gjorde eller hur det kändes.",
+  saveLog:"Spara i loggen",logged:"Loggat!",last:"Senast",useLast:"Samma som förra",noNote:"Ingen anteckning",
   fav:"Spara som favorit",unfav:"Ta bort favorit",favd:"Sparad som favorit",
   histEmpty:"Inget loggat än. Logga en övning så syns den här.",
   // Sök
@@ -57,7 +57,7 @@ const T={
   woNeedDone:"Bocka av minst en övning först",woAdded:n=>`Tillagd i passet (${n})`,woAlready:"Finns redan i passet",
   woBusy:"Avsluta eller avbryt pågående pass först",woStart:"Starta",woNEx:n=>`${n} ${n===1?"övning":"övningar"}`,
   woOngoing:"Pågående pass",woContinue:"Fortsätt",addToWo:"Lägg till i pass",woIn:"Finns i passet",
-  woNotePh:"Anteckning, t.ex. 3 × 12 med 8 kg",woRerun:"Kör passet igen",woDelSure:"Tryck igen för att ta bort",
+  woNotePh:"Anteckning, t.ex. hur det kändes",woRerun:"Kör passet igen",woDelSure:"Tryck igen för att ta bort",
   // Program
   progLbl:"Program",progNew:"Nytt program",progMine:"Mitt program",progStartNext:(k,n)=>`Starta pass ${k} · ${n}`,
   progStartK:k=>`Starta pass ${k}`,progWeek:n=>`${n} av 3 pass den här veckan`,progHow:"Så kör du programmet",
@@ -65,6 +65,14 @@ const T={
   progPickedT:"Programmet är ditt ✨",progUnpickedT:"Programmet är inte längre valt",
   progDone:"Snyggt jobbat! ✨ Passet är klart",progNextLbl:(k,n)=>`Nästa: pass ${k} · ${n}`,progNext:"Nästa",
   progTotal:n=>`${n} pass klara totalt`,
+  // Set och utveckling
+  setAdd:"Lägg till set",sameSets:"Samma set som förra",reps:"Reps",kg:"Kg",sec:"Sek",toSec:"Räkna i sekunder i stället",
+  toReps:"Räkna i reps i stället",setDel:"Ta bort set",progTitle:"Din utveckling",pb:"Personbästa",pbNew:"Nytt personbästa!",
+  pbNewN:n=>n===1?"Nytt personbästa!":`Nytt personbästa i ${n} övningar!`,or:"eller",
+  tryMore:(a,b)=>`Du har gjort ${a} två gånger i rad. Prova ${b} nästa gång.`,
+  chartKg:"Tyngsta vikt varje gång",chartReps:"Flest reps i ett set varje gång",chartSec:"Längsta tid varje gång",
+  logSettings:"Loggning",showKg:"Visa fält för vikt (kg)",
+  showKgSub:"Stäng av om du bara vill logga reps. Vikten syns då inte någonstans i appen, men det du redan har skrivit finns kvar.",
   // Timer
   timer:"Timer",timerHint:"Räkna ner när du håller, stretchar eller vilar.",startN:n=>`Starta ${n} s`,
   restN:n=>`Vila ${n} s`,rest:"Vila",tmDone:"Klart!",pause:"Pausa",play:"Starta",reset:"Börja om"
@@ -93,7 +101,7 @@ const T={
   steps:"How to do it",frames:"The image switches between start and end position.",
   noImg:"No image for this exercise yet",credit:"Images: Free Exercise DB (public domain)",howTo:"Picture and steps",
   // Logga och favoriter
-  log:"Log as done today",logTitle:"Log your workout",notePh:"Write what you did, e.g. 3 sets × 12 with 8 kg",
+  log:"Log as done today",logTitle:"Log your workout",notePh:"How did it go? Write what you did or how it felt.",
   saveLog:"Save to log",logged:"Logged!",last:"Last time",useLast:"Same as last time",noNote:"No note",
   fav:"Save as favourite",unfav:"Remove favourite",favd:"Saved as favourite",
   histEmpty:"Nothing logged yet. Log an exercise and it shows up here.",
@@ -125,13 +133,21 @@ const T={
   woAdded:n=>`Added to workout (${n})`,woAlready:"Already in the workout",
   woBusy:"Finish or cancel the current workout first",woStart:"Start",woNEx:n=>`${n} ${n===1?"exercise":"exercises"}`,
   woOngoing:"Workout in progress",woContinue:"Continue",addToWo:"Add to workout",woIn:"In the workout",
-  woNotePh:"Note, e.g. 3 × 12 with 8 kg",woRerun:"Repeat workout",woDelSure:"Tap again to delete",
+  woNotePh:"Note, e.g. how it felt",woRerun:"Repeat workout",woDelSure:"Tap again to delete",
   // Program
   progLbl:"Program",progNew:"New program",progMine:"My program",progStartNext:(k,n)=>`Start workout ${k} · ${n}`,
   progStartK:k=>`Start workout ${k}`,progWeek:n=>`${n} of 3 workouts this week`,progHow:"How to run the program",
   progPick:"Make it my program",progPicked:"My program · tap to unpick",progPickedT:"The program is yours ✨",
   progUnpickedT:"Program no longer picked",progDone:"Great job! ✨ Workout complete",
   progNextLbl:(k,n)=>`Next: workout ${k} · ${n}`,progNext:"Next",progTotal:n=>`${n} workouts done in total`,
+  // Set och utveckling
+  setAdd:"Add set",sameSets:"Same sets as last time",reps:"Reps",kg:"Kg",sec:"Sec",toSec:"Count seconds instead",
+  toReps:"Count reps instead",setDel:"Remove set",progTitle:"Your progress",pb:"Personal best",pbNew:"New personal best!",
+  pbNewN:n=>n===1?"New personal best!":`New personal best in ${n} exercises!`,or:"or",
+  tryMore:(a,b)=>`You've done ${a} twice in a row. Try ${b} next time.`,
+  chartKg:"Heaviest weight each time",chartReps:"Most reps in one set each time",chartSec:"Longest time each time",
+  logSettings:"Logging",showKg:"Show weight fields (kg)",
+  showKgSub:"Turn off to log reps only. Weight is then hidden everywhere in the app, but what you already entered is kept.",
   // Timer
   timer:"Timer",timerHint:"Count down while you hold, stretch or rest.",startN:n=>`Start ${n} s`,
   restN:n=>`Rest ${n} s`,rest:"Rest",tmDone:"Done!",pause:"Pause",play:"Start",reset:"Restart"
