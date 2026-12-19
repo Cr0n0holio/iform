@@ -148,9 +148,39 @@ img.thumb,.frames img{filter:saturate(.82) contrast(1.03)}
 .steps li{position:relative;counter-increment:s;padding:3px 0 12px 42px;line-height:1.45}
 .steps li::before{content:counter(s);position:absolute;left:0;top:0;display:grid;place-items:center;width:29px;height:29px;border-radius:50%;
  background:var(--soft);color:var(--softink);font-size:14px;font-weight:800}
-.tmcard b,.logcard b{display:flex;align-items:center;gap:6px;font-size:17px}
+.tmcard>b,.logcard>b,.trendcard>b{display:flex;align-items:center;gap:6px;font-size:17px}
 .tmcard .row .chip{min-height:44px}
 .logcard{margin-top:12px}
+
+/* ---------- Set, reps och vikt ---------- */
+.sets{margin:2px 0 6px}
+.setrow{display:grid;grid-template-columns:22px 1fr 1fr 36px;align-items:center;gap:8px;margin-top:6px}
+.sets.nokg .setrow{grid-template-columns:22px 1fr 36px}
+.sethead{margin-top:0;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.06em;text-align:center;text-transform:uppercase}
+.setn{color:var(--muted);font-weight:700;text-align:center}
+.step{display:flex;align-items:center;height:44px;border-radius:12px;background:var(--bg)}
+.step button{flex:none;display:grid;place-items:center;width:38px;height:44px;border:0;background:none;color:var(--softink)}
+.step .i,.setdel .i{width:18px;height:18px}
+.step input{flex:1;width:100%;min-width:0;padding:0;border:0;background:none;color:var(--ink);font-size:17px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.step input::placeholder{color:var(--muted);font-weight:500}
+.setdel{display:grid;place-items:center;width:36px;height:44px;border:0;background:none;color:var(--muted)}
+.sets .linkbtn{margin-top:4px;text-align:left}
+.setctl{margin:2px 0 8px}
+.setline{margin-top:4px;font-weight:700;font-variant-numeric:tabular-nums}
+.last b{font-variant-numeric:tabular-nums}
+.trendcard p{margin:8px 0 0}
+.pbval{font-variant-numeric:tabular-nums}
+.nextstep{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:14px;background:var(--soft);color:var(--softink);font-size:15px;font-weight:600;line-height:1.4}
+.nextstep .i{margin-top:2px}
+.trend{margin-top:12px}
+.trend p{margin:0 0 4px}
+.trend svg{display:block;width:100%;height:auto;overflow:visible}
+.trline{fill:none;stroke:var(--softink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.trdot{fill:var(--softink);stroke:var(--card);stroke-width:2}
+.trhit{fill:transparent}
+.trval{fill:var(--muted);font-size:11px;font-weight:600}
+.trval.now{fill:var(--ink);font-size:12px;font-weight:800}
+.trday{fill:var(--muted);font-size:10.5px}
 .logcard .btn{margin-top:4px}
 .last{margin:8px 0 0;font-size:15px}
 
@@ -185,7 +215,7 @@ img.thumb,.frames img{filter:saturate(.82) contrast(1.03)}
 .wohist .i{color:var(--softink)}
 
 /* ---------- Säkerhetskopia ---------- */
-.bkcard b{display:flex;align-items:center;gap:6px;font-size:17px}
+.bkcard>b{display:flex;align-items:center;gap:6px;font-size:17px}
 .bkcard p{margin:6px 0 10px;line-height:1.45}
 .bklast{font-weight:600}
 .bklast.warn{color:var(--warn)}

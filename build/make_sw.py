@@ -6,14 +6,14 @@ files = []
 for r, _, fl in os.walk(root):
     for f in fl:
         p = os.path.relpath(os.path.join(r, f), root).replace(os.sep, "/")
-        if p == "sw.js" or p.startswith((".", "build/")) or "/." in p or p.endswith((".zip", ".md")): continue
+        if p == "sw.js" or p.startswith((".", "build/", "preview/")) or "/." in p or p.endswith((".zip", ".md")): continue
         files.append(p)
 files.sort()
 h = hashlib.sha1()
 for p in files:
     with open(os.path.join(root, p), "rb") as fh: h.update(p.encode()); h.update(fh.read())
 version = h.hexdigest()[:10]
-core = ["./", "index.html", "css/app.css", "js/content.js", "js/icons.js", "js/bodymap.js", "js/app.js", "data/ovningar.js", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"]
+core = ["./", "index.html", "css/app.css", "js/content.js", "js/icons.js", "js/bodymap.js", "js/sets.js", "js/app.js", "data/ovningar.js", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"]
 rest = [p for p in files if p not in core]
 sw = f"""// iForm service worker – genereras av make_sw.py. Version ändras automatiskt när filerna ändras.
 const VERSION = "iform-{version}";
@@ -42,8 +42,10 @@ self.addEventListener("fetch", e => {{
   e.respondWith((async () => {{
     const c = await caches.open(VERSION);
     if (isPage) {{
-      try {{ const r = await fetch(req.mode === "navigate" ? req.url : req, {{cache: "no-cache"}}); if (r.ok) c.put(req.mode === "navigate" ? "index.html" : req, r.clone()); return r; }}
-      catch {{ return (await c.match(req, {{ignoreSearch: true}})) || (await c.match("index.html")); }}
+      // Bara själva appen sparas som "index.html", inte till exempel en förhandsversion i en undermapp.
+      const isApp = req.mode === "navigate" && new URL(req.url).pathname.replace(/index\\.html$/, "") === new URL(self.registration.scope).pathname;
+      try {{ const r = await fetch(req.mode === "navigate" ? req.url : req, {{cache: "no-cache"}}); if (r.ok) c.put(isApp ? "index.html" : req, r.clone()); return r; }}
+      catch {{ return (await c.match(isApp ? "index.html" : req, {{ignoreSearch: true}})) || (await c.match("index.html")); }}
     }}
     const hit = await c.match(req);
     if (hit) return hit;
