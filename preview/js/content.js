@@ -21,7 +21,7 @@ const T={
   front:"Framsida",back:"Baksida",tap:"Tryck på en muskel för att se övningar",
   nEx:n=>`${n} ${n===1?"övning":"övningar"}`,exFor:"Övningar för",
   // Övningar
-  type:{strength:"Styrka",mobility:"Rörlighet",balance:"Balans",cardio:"Kondition"},
+  type:{strength:"Styrka",mobility:"Rörlighet",balance:"Balans",cardio:"Kondition",yoga:"Yoga"},
   lvl:{beginner:"Nybörjare",intermediate:"Medel",expert:"Avancerad"},
   noEx:"Inga övningar passar din utrustning här än.",equipment:"Utrustning",bodyweight:"Kroppsvikt",steps:"Så gör du",
   frames:"Bilden växlar mellan start- och slutläge.",noImg:"Bild saknas för den här övningen",
@@ -95,7 +95,7 @@ const T={
   front:"Front",back:"Back",tap:"Tap a muscle to see exercises",nEx:n=>`${n} ${n===1?"exercise":"exercises"}`,
   exFor:"Exercises for",
   // Övningar
-  type:{strength:"Strength",mobility:"Mobility",balance:"Balance",cardio:"Cardio"},
+  type:{strength:"Strength",mobility:"Mobility",balance:"Balance",cardio:"Cardio",yoga:"Yoga"},
   lvl:{beginner:"Beginner",intermediate:"Intermediate",expert:"Advanced"},
   noEx:"No exercises match your equipment here yet.",equipment:"Equipment",bodyweight:"Bodyweight",
   steps:"How to do it",frames:"The image switches between start and end position.",
@@ -172,7 +172,7 @@ const EQUIP = {
  pullup:{sv:"Pull-up-stång",en:"Pull-up bar",icon:"pullup"}, bench:{sv:"Träningsbänk",en:"Bench",icon:"bench"},
  rope:{sv:"Hopprep",en:"Jump rope",icon:"rope"},
  roller:{sv:"Foam roller",en:"Foam roller",icon:"roller"}, chair:{sv:"Stol/pall",en:"Chair/step",icon:"chair"},
- ball:{sv:"Pilatesboll",en:"Exercise ball",icon:"ball"}
+ ball:{sv:"Pilatesboll",en:"Exercise ball",icon:"ball"}, mat:{sv:"Yogamatta",en:"Yoga mat",icon:"mat"}
 };
 
 // Snabbval på Hem: [muskel, sida av kroppen, egen etikett].
@@ -258,16 +258,30 @@ puls:{sv:"Puls hemma",en:"Cardio at home",
   {k:"C",sv:"Hela kroppen",en:"Whole body",items:[["Knee_Tuck_Jump","Star_Jump"],["x_jacks"],["Bodyweight_Walking_Lunge"],["Spider_Crawl"],["Fast_Skipping","Star_Jump"],["Flutter_Kicks"]]}
  ],
  theme:{c:["#ea580c","#dc2626","#be123c","#9f1239"],pc:"#dc2626",pcl:"#fb923c",dk:"#c2410c",blob:["#fde68a","#fda4af"],
-  days:{A:["#f97316","#c2410c"],B:["#f97316","#dc2626"],C:["#fb7185","#be123c"]}}}
+  days:{A:["#f97316","#c2410c"],B:["#f97316","#dc2626"],C:["#fb7185","#be123c"]}}},
+
+yoga:{sv:"Yoga för alla",en:"Yoga for everyone",
+ tag:{sv:"Yoga · andning · balans · rörlighet",en:"Yoga · breathing · balance · mobility"},
+ intro:{sv:"Tre lugna yogapass: ett för morgonen, ett som gör dig stark och stadig och ett för kvällen. Du håller varje ställning några andetag och rör dig i din egen takt.",
+  en:"Three calm yoga workouts: one for the morning, one that makes you strong and steady, and one for the evening. You hold each pose for a few breaths and move at your own pace."},
+ tips:{sv:["Håll varje ställning i 5–8 lugna andetag, ungefär 30 sekunder. Gör båda sidorna där det behövs.","Andas in och ut genom näsan. Blir andningen stressad, gå lite ur ställningen.","Kör A på morgonen, B när du vill bli stark och stadig och C på kvällen för att varva ner.","Har du ingen yogamatta får du andra övningar i stället för de på golvet. Bocka i Yogamatta under Utrustning när du har en."],
+  en:["Hold each pose for 5–8 calm breaths, about 30 seconds. Do both sides where needed.","Breathe in and out through your nose. If your breathing gets stressed, ease out of the pose a little.","Do A in the morning, B when you want to feel strong and steady, and C in the evening to wind down.","No yoga mat? You get other exercises instead of the floor poses. Tick Yoga mat under Equipment when you have one."]},
+ days:[
+  {k:"A",sv:"Morgonyoga",en:"Morning yoga",items:[["Cat_Stretch"],["x_downdog","Inchworm"],["x_lowlunge","Kneeling_Hip_Flexor"],["x_warrior1"],["x_fold"],["Childs_Pose"]]},
+  {k:"B",sv:"Stark och stadig",en:"Strong and steady",items:[["x_chair"],["x_warrior2"],["x_triangle"],["x_tree"],["x_boat","Dead_Bug"],["x_cobra","Superman"],["Childs_Pose"]]},
+  {k:"C",sv:"Kvällsyoga",en:"Evening yoga",items:[["Cat_Stretch"],["x_butterfly","Adductor_Groin"],["x_pigeon","Ankle_On_The_Knee"],["x_happybaby","Hug_Knees_To_Chest"],["x_twist","Knee_Across_The_Body"],["Childs_Pose"]]}
+ ],
+ theme:{c:["#d97706","#db2777","#9333ea","#6d28d9"],pc:"#9333ea",pcl:"#d8b4fe",dk:"#7e22ce",blob:["#fde68a","#f9a8d4"],
+  days:{A:["#fb923c","#db2777"],B:["#f472b6","#9333ea"],C:["#a78bfa","#6d28d9"]}}}
 };
 
 // Övningar som är statiska (hållas still) och får 30 s på timern.
 const HOLD=new Set(["Stomach_Vacuum","Plank","Side_Bridge","x_wallsit","x_singleleg","Downward_Facing_Balance"]);
 
 // Sökord: extra ord som gör att en övning hittas, per språk.
-const EQSYN={sv:{dumbbells:"hantel hantlar vikt vikter",kettlebell:"kettlebell",band:"gummiband motståndsband",miniband:"miniband gummiband",pullup:"pull-up chins stång räcke",bench:"bänk",rope:"hopprep",roller:"foam roller rulle massage",chair:"stol pall",ball:"boll pilatesboll gymboll"},
- en:{dumbbells:"dumbbell weights",kettlebell:"kettlebell",band:"band resistance",miniband:"mini band",pullup:"pull-up chin-up bar",bench:"bench",rope:"jump rope",roller:"foam roller massage",chair:"chair step",ball:"exercise ball swiss"}};
-const TYSYN={sv:{strength:"styrka",mobility:"rörlighet stretch stretcha smidighet yoga",balance:"balans",cardio:"kondition kondis puls flås"},
- en:{strength:"strength",mobility:"mobility stretch stretching flexibility yoga",balance:"balance",cardio:"cardio conditioning"}};
+const EQSYN={sv:{dumbbells:"hantel hantlar vikt vikter",kettlebell:"kettlebell",band:"gummiband motståndsband",miniband:"miniband gummiband",pullup:"pull-up chins stång räcke",bench:"bänk",rope:"hopprep",roller:"foam roller rulle massage",chair:"stol pall",ball:"boll pilatesboll gymboll",mat:"yogamatta matta träningsmatta"},
+ en:{dumbbells:"dumbbell weights",kettlebell:"kettlebell",band:"band resistance",miniband:"mini band",pullup:"pull-up chin-up bar",bench:"bench",rope:"jump rope",roller:"foam roller massage",chair:"chair step",ball:"exercise ball swiss",mat:"yoga mat exercise mat"}};
+const TYSYN={sv:{strength:"styrka",mobility:"rörlighet stretch stretcha smidighet",balance:"balans",cardio:"kondition kondis puls flås",yoga:"yoga yogaställning asana"},
+ en:{strength:"strength",mobility:"mobility stretch stretching flexibility",balance:"balance",cardio:"cardio conditioning",yoga:"yoga pose asana"}};
 const MSYN={sv:{biceps:"arm armar",triceps:"arm armar",forearms:"arm armar grepp",quads:"ben lår",hamstrings:"ben lår",calves:"ben",adductors:"ben lår",glutes:"rumpa rumpan skinkor",abs:"mage magen bål",obliques:"mage magen bål midja",lowerback:"rygg",upperback:"rygg",traps:"rygg nacke axlar",shoulders:"axel axlar",chest:"bröst bröstet",neck:"nacke hals",hips:"höft höfter"},
  en:{biceps:"arm arms",triceps:"arm arms",forearms:"arm arms grip",quads:"legs leg thigh",hamstrings:"legs leg thigh",calves:"legs leg",adductors:"legs leg thigh",glutes:"butt glute",abs:"core stomach",obliques:"core waist",lowerback:"back",upperback:"back",traps:"back neck",shoulders:"shoulder",chest:"chest",neck:"neck",hips:"hip"}};

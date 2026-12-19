@@ -86,9 +86,11 @@ main{max-width:560px;margin:0 auto;padding:16px 16px 8px}
 .ttile span .i{width:25px;height:25px}
 .ttile small{color:var(--muted);font-size:13px;font-weight:500}
 .tt-strength span{background:#ddf3ef;color:#0f766e}.tt-mobility span{background:#efe8ff;color:#7c3aed}
-.tt-balance span{background:#fde6ef;color:#db2777}.tt-cardio span{background:#fee4e0;color:#dc2626}
+.tt-balance span{background:#fde6ef;color:#db2777}.tt-cardio span{background:#fee4e0;color:#dc2626}.tt-yoga span{background:#e0f2fe;color:#0369a1}
+.ttile.tt-yoga{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px}.tt-yoga span{margin:0}.tt-yoga small{margin-left:auto}
 @media (prefers-color-scheme:dark){.tt-strength span{background:rgba(20,184,166,.18);color:#5eead4}.tt-mobility span{background:rgba(139,92,246,.2);color:#c4b5fd}
- .tt-balance span{background:rgba(236,72,153,.18);color:#f9a8d4}.tt-cardio span{background:rgba(239,68,68,.18);color:#fca5a5}}
+ .tt-balance span{background:rgba(236,72,153,.18);color:#f9a8d4}.tt-cardio span{background:rgba(239,68,68,.18);color:#fca5a5}
+ .tt-yoga span{background:rgba(56,189,248,.18);color:#7dd3fc}}
 .wk{display:flex;justify-content:space-between}
 .wd{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);font-size:12px}
 .wd i{display:block;width:32px;height:32px;border-radius:50%;background:var(--bg)}
@@ -124,8 +126,8 @@ img.thumb,.frames img{filter:saturate(.82) contrast(1.03)}
 .thumbs{display:flex;gap:6px;margin-top:10px;overflow:hidden}
 .thumbs .thumb{width:52px;height:52px;border-radius:13px;font-size:18px}
 .meta{color:var(--muted);font-size:13px;line-height:1.45}
-.ty{font-weight:700}.ty-strength{color:#0f766e}.ty-mobility{color:#7c3aed}.ty-balance{color:#db2777}.ty-cardio{color:#dc2626}
-@media (prefers-color-scheme:dark){.ty-strength{color:#5eead4}.ty-mobility{color:#c4b5fd}.ty-balance{color:#f9a8d4}.ty-cardio{color:#fca5a5}}
+.ty{font-weight:700}.ty-strength{color:#0f766e}.ty-mobility{color:#7c3aed}.ty-balance{color:#db2777}.ty-cardio{color:#dc2626}.ty-yoga{color:#0369a1}
+@media (prefers-color-scheme:dark){.ty-strength{color:#5eead4}.ty-mobility{color:#c4b5fd}.ty-balance{color:#f9a8d4}.ty-cardio{color:#fca5a5}.ty-yoga{color:#7dd3fc}}
 .missing{display:block;color:var(--warn);font-weight:600}
 .addbtn{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:var(--soft);color:var(--softink);font-size:22px;line-height:1}
 .addbtn .i{width:20px;height:20px}

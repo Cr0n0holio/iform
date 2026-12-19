@@ -1,7 +1,7 @@
 // iForm: logik och vyer. Texter och data finns i content.js, ikoner i icons.js,
 // kroppskartan i bodymap.js och set, reps och vikt i sets.js.
 const EX=(window.EXERCISES||[]);
-const TORD={strength:0,mobility:1,balance:2,cardio:3};
+const TORD={strength:0,mobility:1,balance:2,cardio:3,yoga:4};
 
 // ---------- Lagring (lokalt på enheten) ----------
 const store={
@@ -220,7 +220,7 @@ function exList(list){
   <button class="addbtn${inWo?" in":""}" data-add="${e.id}" aria-label="${t("addToWo")}">${inWo?ic("check"):ic("plus")}</button></div>`}).join("");
 }
 function typeSeg(){
- return `<div class="seg">${["all","strength","mobility","balance","cardio"].map(k=>`<button class="${S.type===k?"on":""}" data-type="${k}">${k==="all"?t("all"):ICON[k]+" "+t("type")[k]}</button>`).join("")}</div>`;
+ return `<div class="seg">${["all","strength","mobility","balance","cardio","yoga"].map(k=>`<button class="${S.type===k?"on":""}" data-type="${k}">${k==="all"?t("all"):ICON[k]+" "+t("type")[k]}</button>`).join("")}</div>`;
 }
 function filtered(extra){return EX.filter(e=>has(e)&&(S.type==="all"||e.type===S.type)&&extra(e))}
 
@@ -243,7 +243,7 @@ function viewHome(){
  {const n=Object.keys(PROGS).length;h+=progCard(homeProg())+(n>1?`<button class="linkbtn morep" data-tab="pass">${t("allProgs")(n)} ${ic("chev")}</button>`:"")}
  {const lb=store.get("lastBackup",0);if(S.log.length>=5&&Date.now()-lb>14*864e5)h+=`<div class="card bkremind"><span class="eico">${ic("save")}</span><span class="bkr"><b>${t("bkRemind")}</b><br><span class="muted small">${t("bkRemindSub")(S.log.length)}</span></span><button class="chip on" data-bksave>${t("bkSaveShort")}</button></div>`}
  h+=`<h2 class="sec">${t("areas")}</h2><div class="areas">${AREAS.map(([m,side,lbl])=>`<button class="area" data-area="${m}" data-areaside="${side}">${lbl?t(lbl):nm(MUSCLES[m])}</button>`).join("")}</div>`;
- h+=`<h2 class="sec">${t("byType")}</h2><div class="types">${["strength","mobility","balance","cardio"].map(k=>`<button class="ttile tt-${k}" data-gotype="${k}"><span>${ICON[k]}</span>${t("type")[k]}<small>${EX.filter(e=>e.type===k&&has(e)).length}</small></button>`).join("")}</div>`;
+ h+=`<h2 class="sec">${t("byType")}</h2><div class="types">${["strength","mobility","balance","cardio","yoga"].map(k=>`<button class="ttile tt-${k}" data-gotype="${k}"><span>${ICON[k]}</span>${t("type")[k]}<small>${EX.filter(e=>e.type===k&&has(e)).length}</small></button>`).join("")}</div>`;
  const L=S.log[S.log.length-1];const le=L&&exById(L.exerciseId);
  if(le) h+=`<h2 class="sec">${t("cont")}</h2><div class="card ex" data-ex="${le.id}">${thumb(le)}<div><h3>${esc(nm(le))}</h3><div class="muted small">${fmtDay(L.date)}${L.note?": "+esc(L.note):""}</div></div><span class="arr">${ic("chev")}</span></div>`;
  const w=weekInfo();
